@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Note — The Only Notebook That Breathes</title>
+<meta name="description" content="A notebook whose pages expand with your mind and contract when you let go. Live Markdown & Focus mode, freehand ink, real radial mind maps, one-click Obsidian vault import, and PARA Second Brain notebooks — native on Mac, native on Linux, and ready on the Web.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Personal Note — The Only Notebook That Breathes">
+<meta property="og:description" content="A page that expands with your mind — and contracts when you let go. Markdown, drawing, real radial mind maps, and one-click Obsidian import. Native on Mac, Linux & Web.">
+<meta property="og:url" content="https://abhisheksreesaila.github.io/personalnote/">
+<meta property="og:image" content="https://abhisheksreesaila.github.io/personalnote/assets/shot-map.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Personal Note — The Only Notebook That Breathes">
+<meta name="twitter:description" content="Write in quiet Markdown. Sketch past the margin. Branch into real radial mind maps. Native on Mac, native on Linux, and ready on the Web.">
+<meta name="twitter:image" content="https://abhisheksreesaila.github.io/personalnote/assets/shot-map.webp">
+<meta name="theme-color" content="#ddd5c6">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='5' fill='%231d1915'/%3E%3Crect x='10' y='7' width='3' height='18' rx='1.5' fill='%23d95d39'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #dcd4c5;
+    transition: background 0.35s ease;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body[data-theme="night"] {
+    background: #0d0c0a;
+  }
+
+  .pn-root {
+    --desk: #e9e3d7;
+    --desk-dot: #cfc7b6;
+    --paper: #fcfbf7;
+    --paper-soft: #f5f1e8;
+    --paper-elev: #fffefb;
+    --ink: #1d1915;
+    --ink-soft: #51493f;
+    --ink-muted: #7c7265;
+    --rule: #ddd5c6;
+    --crease: #cbb795;
+    --terracotta: #d95d39;
+    --ochre: #e09f24;
+    --sage: #4d9148;
+    --cobalt: #3578d4;
+    --teal: #2a8a7e;
+    --shadow-sm: 0 2px 10px rgba(29, 25, 21, 0.07);
+    --shadow-md: 0 14px 36px rgba(29, 25, 21, 0.11), 0 1px 0 rgba(29, 25, 21, 0.06);
+    --shadow-lg: 0 24px 60px rgba(29, 25, 21, 0.16), 0 2px 6px rgba(29, 25, 21, 0.07);
+    --r-card: var(--radius, 18px);
+
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    line-height: 1.55;
+    background: transparent;
+    padding: 24px 18px 48px;
+    max-width: 1020px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .pn-root[data-theme="night"] {
+    --desk: #161411;
+    --desk-dot: #2e2923;
+    --paper: #201d19;
+    --paper-soft: #28241f;
+    --paper-elev: #25211c;
+    --ink: #f3ede2;
+    --ink-soft: #c7bfb1;
+    --ink-muted: #938a7c;
+    --rule: #353028;
+    --crease: #695a45;
+    --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.05);
+    --shadow-lg: 0 26px 68px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .pn-serif {
+    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  }
+
+  .pn-display {
+    font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+  }
+
+  /* Dotted architect desk plate */
+  .pn-desk {
+    background-color: var(--desk);
+    background-image: radial-gradient(circle, var(--desk-dot) 1.1px, transparent 1.25px);
+    background-size: 20px 20px;
+    border-radius: var(--r-card);
+    padding: 20px 22px 28px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pn-plate {
+    background: var(--paper);
+    border-radius: var(--r-card);
+    padding: 28px 26px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Top quiet bookbinder nav */
+  .pn-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+  }
+
+  .pn-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--paper-elev);
+    padding: 7px 14px 7px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    box-shadow: var(--shadow-sm);
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .pn-mark {
+    width: 18px;
+    height: 20px;
+    border-radius: 4px;
+    background: var(--ink);
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .pn-mark::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 3px;
+    bottom: 3px;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--terracotta);
+  }
+
+  .pn-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pn-mode-toggle {
+    display: inline-flex;
+    background: var(--paper-elev);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pn-mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .pn-mode-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .pn-cta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 999px;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .pn-cta-pill:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+  }
+
+  /* Hero manifesto */
+  .pn-hero-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 24px;
+  }
+
+  .pn-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    background: var(--paper-elev);
+    border: 1px solid var(--rule);
+    padding: 5px 13px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+
+  .pn-pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    box-shadow: 0 0 0 0 rgba(217, 93, 57, 0.55);
+    animation: pnBreathDot 3.2s ease-in-out infinite;
+  }
+
+  @keyframes pnBreathDot {
+    0%, 100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(217, 93, 57, 0.45); }
+    50% { transform: scale(1.22); box-shadow: 0 0 0 6px rgba(217, 93, 57, 0); }
+  }
+
+  .pn-h1 {
+    margin: 0;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+    font-size: clamp(32px, 5.2vw, 54px);
+    line-height: 1.04;
+    letter-spacing: -0.032em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .pn-h1 em {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--terracotta);
+    letter-spacing: -0.015em;
+  }
+
+  .pn-lead {
+    margin: 14px auto 0;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 560px;
+  }
+
+  /* Interactive Living Breathing Sheet */
+  .pn-stage-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 0 auto 16px;
+  }
+
+  .pn-stage-btn {
+    border: 1px solid var(--rule);
+    background: var(--paper-elev);
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pn-stage-btn:hover {
+    border-color: var(--crease);
+    color: var(--ink);
+  }
+
+  .pn-stage-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pn-stage-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  .pn-sheet-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pn-sheet-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 640px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    padding: 0 4px;
+  }
+
+  .pn-grid-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--paper-elev);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+  }
+
+  .pn-grid-badge span {
+    color: var(--terracotta);
+    font-weight: 700;
+  }
+
+  /* The breathing folio itself */
+  .pn-folio {
+    width: 100%;
+    max-width: 390px;
+    background: var(--paper);
+    border-radius: 10px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--rule);
+    transition: max-width 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pn-folio[data-cols="2"] {
+    max-width: 640px;
+  }
+
+  .pn-folio-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper-soft);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .pn-mini-tools {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .pn-tool-chip {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 10.5px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink-soft);
+    transition: all 0.25s ease;
+  }
+
+  .pn-folio[data-mode="write"] .pn-tool-write,
+  .pn-folio[data-mode="quiet"] .pn-tool-write,
+  .pn-folio[data-mode="contract"] .pn-tool-write {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .pn-folio[data-mode="draw"] .pn-tool-draw {
+    background: var(--terracotta);
+    color: #fff;
+    border-color: var(--terracotta);
+  }
+
+  .pn-folio-grid {
+    display: grid;
+    grid-template-columns: 1fr 0fr;
+    transition: grid-template-columns 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+  }
+
+  .pn-folio[data-cols="2"] .pn-folio-grid {
+    grid-template-columns: 1.25fr 0.95fr;
+  }
+
+  .pn-col-main {
+    min-width: 0;
+  }
+
+  .pn-page-1 {
+    padding: 18px 20px 14px;
+    position: relative;
+  }
+
+  .pn-md-h {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+
+  .pn-md-h .hash {
+    color: var(--ink-muted);
+    font-weight: 500;
+    margin-right: 4px;
+  }
+
+  .pn-prose {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 15px;
+    line-height: 1.62;
+    color: var(--ink);
+    margin: 0 0 7px;
+  }
+
+  .pn-hl {
+    background: rgba(224, 159, 36, 0.26);
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  .pn-check {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin: 4px 0;
+  }
+
+  .pn-check-box {
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+    border: 1.5px solid var(--crease);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    flex-shrink: 0;
+  }
+
+  .pn-check-box.done {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: #fff;
+  }
+
+  /* Expanding Page 2 (below) */
+  .pn-page-2 {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    border-top: 0 dashed var(--crease);
+    padding: 0 20px;
+    transition: max-height 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.45s ease,
+                padding 0.55s ease,
+                border-top-width 0.3s ease;
+    position: relative;
+  }
+
+  .pn-folio[data-rows="2"] .pn-page-2 {
+    max-height: 185px;
+    opacity: 1;
+    border-top-width: 1.5px;
+    padding: 12px 20px 18px;
+  }
+
+  .pn-crease-tag {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    background: var(--paper-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 7px;
+  }
+
+  /* Expanding Right Margin Page (2x2) */
+  .pn-col-right {
+    min-width: 0;
+    overflow: hidden;
+    border-left: 0 dashed var(--crease);
+    background: linear-gradient(135deg, rgba(217, 93, 57, 0.03), rgba(53, 120, 212, 0.04));
+    opacity: 0;
+    transition: opacity 0.5s ease 0.15s, border-left-width 0.3s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 14px;
+  }
+
+  .pn-folio[data-cols="2"] .pn-col-right {
+    border-left-width: 1.5px;
+    opacity: 1;
+  }
+
+  .pn-ink-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .pn-ink-path {
+    stroke-dasharray: 320;
+    stroke-dashoffset: 320;
+    transition: stroke-dashoffset 0.9s cubic-bezier(0.25, 1, 0.5, 1) 0.25s;
+  }
+
+  .pn-folio[data-cols="2"] .pn-ink-path {
+    stroke-dashoffset: 0;
+  }
+
+  .pn-sheet-caption {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    text-align: center;
+    min-height: 20px;
+    font-style: italic;
+    font-family: 'Newsreader', Georgia, serif;
+  }
+
+  /* Platform quick badges in hero footer */
+  .pn-hero-foot {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pn-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
+    font-size: 13px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s ease;
+  }
+
+  .pn-btn-primary:hover { transform: translateY(-1px); }
+
+  .pn-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    background: var(--paper-elev);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    font-weight: 600;
+    font-size: 13px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .pn-btn-secondary:hover {
+    border-color: var(--crease);
+    transform: translateY(-1px);
+  }
+
+  /* Chapter label */
+  .pn-chapter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 10px;
+  }
+
+  .pn-h2 {
+    margin: 0;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+    font-size: clamp(24px, 3.6vw, 34px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .pn-h2 em {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--terracotta);
+  }
+
+  /* Manifesto / Mission & Vision */
+  .pn-manifesto-quote {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: clamp(21px, 3vw, 28px);
+    line-height: 1.36;
+    color: var(--ink);
+    margin: 6px 0 22px;
+    padding-left: 18px;
+    border-left: 3px solid var(--terracotta);
+  }
+
+  .pn-contrast-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .pn-contrast-card {
+    background: var(--paper-soft);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+
+  .pn-contrast-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 5px;
+  }
+
+  .pn-contrast-text {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .pn-mv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .pn-mv-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .pn-mv-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .pn-mv-body {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 15.5px;
+    line-height: 1.58;
+    color: var(--ink-soft);
+  }
+
+  /* Left Brain x Right Brain & Soul Identity Mirror */
+  .pn-soul-plate {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-card);
+    padding: 28px 26px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pn-brain-split {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .pn-brain-card {
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    border: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pn-brain-left {
+    background: linear-gradient(155deg, var(--paper-soft) 0%, rgba(53, 120, 212, 0.06) 100%);
+  }
+
+  .pn-brain-right {
+    background: linear-gradient(155deg, var(--paper-soft) 0%, rgba(217, 93, 57, 0.08) 60%, rgba(224, 159, 36, 0.09) 100%);
+  }
+
+  .pn-brain-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .pn-brain-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .pn-brain-title {
+    margin: 0;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .pn-brain-copy {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 15px;
+    line-height: 1.56;
+    color: var(--ink-soft);
+  }
+
+  .pn-brain-traits {
+    margin-top: auto;
+    padding-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .pn-trait-pill {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--paper-elev);
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+  }
+
+  .pn-brain-amp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pn-brain-amp span {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pn-brain-bridge {
+    margin: 18px 0 20px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--paper-soft);
+    border: 1px dashed var(--crease);
+    text-align: center;
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-size: 16.5px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .pn-identity-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 0 0 12px;
+  }
+
+  .pn-identity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .pn-identity-card {
+    background: var(--paper-elev);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .pn-identity-role {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pn-identity-line {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  /* Dual craft showcase: Write & Draw */
+  .pn-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .pn-shot-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-card);
+    padding: 18px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pn-shot-frame {
+    margin-top: auto;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background: var(--paper-soft);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pn-shot-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .pn-shot-title {
+    margin: 0;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .pn-shot-desc {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* Radial Mind Maps Hero Plate */
+  .pn-mindmap-plate {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-card);
+    padding: 28px 26px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pn-radial-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 14% 20%, rgba(77, 145, 72, 0.09), transparent 38%),
+      radial-gradient(circle at 86% 18%, rgba(224, 159, 36, 0.11), transparent 38%),
+      radial-gradient(circle at 18% 85%, rgba(53, 120, 212, 0.09), transparent 38%),
+      radial-gradient(circle at 85% 82%, rgba(42, 138, 126, 0.09), transparent 38%);
+  }
+
+  .pn-mindmap-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .pn-mindmap-head {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 20px;
+  }
+
+  .pn-mindmap-sub {
+    margin: 10px 0 0;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  .pn-mindmap-shot {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 18px;
+  }
+
+  .pn-mindmap-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .pn-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .pn-pillar {
+    background: var(--paper-soft);
+    border: 1px solid var(--rule);
+    border-radius: 11px;
+    padding: 12px 13px;
+  }
+
+  .pn-pillar-bar {
+    height: 3px;
+    width: 28px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .pn-pillar h3 {
+    margin: 0 0 4px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .pn-pillar p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* Obsidian Vault Import Bridge */
+  .pn-obsidian-plate {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-card);
+    padding: 24px 26px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .pn-bridge-flow {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    background: var(--paper-soft);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+
+  .pn-bridge-node {
+    background: var(--paper-elev);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .pn-bridge-node strong {
+    display: block;
+    font-size: 13.5px;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+  .pn-bridge-node span {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .pn-bridge-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--terracotta);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .pn-bridge-pill {
+    background: var(--terracotta);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* Platforms: Native Mac, Native Linux, Web */
+  .pn-platforms {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .pn-plat-card {
+    background: var(--paper-soft);
+    border: 1px solid var(--rule);
+    border-radius: 13px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pn-plat-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--paper-elev);
+    border: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+  }
+
+  .pn-plat-card h3 {
+    margin: 0;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .pn-plat-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--terracotta);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .pn-plat-card p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* Everything Inside: Living Studio Bento */
+  .pn-studio-head {
+    max-width: 560px;
+    margin-bottom: 20px;
+  }
+
+  .pn-bento {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .pn-bento-card {
+    background: var(--paper-soft);
+    border: 1px solid var(--rule);
+    border-radius: 15px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pn-bento-wide {
+    grid-column: span 6;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 18px;
+    align-items: center;
+    background: linear-gradient(145deg, var(--paper-soft) 0%, rgba(217, 93, 57, 0.05) 55%, rgba(224, 159, 36, 0.06) 100%);
+  }
+
+  .pn-bento-half {
+    grid-column: span 3;
+  }
+
+  .pn-bento-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pn-feat-ic {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--rule);
+    background: var(--paper-elev);
+  }
+
+  .pn-feat-ic.t-terra,  .pn-ribbon-ic.t-terra  { color: var(--terracotta); background: rgba(217, 93, 57, 0.11); border-color: rgba(217, 93, 57, 0.24); }
+  .pn-feat-ic.t-ochre,  .pn-ribbon-ic.t-ochre  { color: var(--ochre);      background: rgba(224, 159, 36, 0.13); border-color: rgba(224, 159, 36, 0.26); }
+  .pn-feat-ic.t-sage,   .pn-ribbon-ic.t-sage   { color: var(--sage);       background: rgba(77, 145, 72, 0.11); border-color: rgba(77, 145, 72, 0.24); }
+  .pn-feat-ic.t-cobalt, .pn-ribbon-ic.t-cobalt { color: var(--cobalt);     background: rgba(53, 120, 212, 0.11); border-color: rgba(53, 120, 212, 0.24); }
+  .pn-feat-ic.t-teal,   .pn-ribbon-ic.t-teal   { color: var(--teal);       background: rgba(42, 138, 126, 0.11); border-color: rgba(42, 138, 126, 0.24); }
+
+  .pn-bento-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    display: block;
+    line-height: 1.2;
+  }
+
+  .pn-bento-title {
+    margin: 2px 0 0;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.18;
+  }
+
+  .pn-bento-copy {
+    margin: 0;
+    font-size: 12.8px;
+    line-height: 1.54;
+    color: var(--ink-soft);
+  }
+
+  /* Interactive PARA Second Brain Mini Shelf */
+  .pn-para-widget {
+    background: var(--paper-elev);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pn-para-row {
+    width: 100%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 12px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    text-align: left;
+  }
+
+  .pn-para-row:hover {
+    background: var(--paper-soft);
+    color: var(--ink);
+  }
+
+  .pn-para-row.active {
+    background: var(--paper-soft);
+    border-color: var(--rule);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .pn-para-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pn-para-pill {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  .pn-para-peek {
+    margin-top: 8px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: var(--paper-elev);
+    border: 1px dashed var(--crease);
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+
+  /* Living Voice Dictation Widget */
+  .pn-voice-stage {
+    margin-top: auto;
+    background: var(--paper-elev);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 13px 14px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pn-voice-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .pn-voice-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .pn-wave {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 22px;
+  }
+
+  .pn-wave i {
+    display: block;
+    width: 3px;
+    border-radius: 999px;
+    background: var(--sage);
+    animation: pnWave 1.5s ease-in-out infinite;
+  }
+
+  .pn-wave i:nth-child(1) { height: 7px;  animation-delay: 0.0s; }
+  .pn-wave i:nth-child(2) { height: 15px; animation-delay: 0.14s; background: var(--terracotta); }
+  .pn-wave i:nth-child(3) { height: 21px; animation-delay: 0.28s; background: var(--terracotta); }
+  .pn-wave i:nth-child(4) { height: 12px; animation-delay: 0.42s; background: var(--ochre); }
+  .pn-wave i:nth-child(5) { height: 19px; animation-delay: 0.56s; background: var(--terracotta); }
+  .pn-wave i:nth-child(6) { height: 10px; animation-delay: 0.70s; background: var(--sage); }
+  .pn-wave i:nth-child(7) { height: 16px; animation-delay: 0.84s; background: var(--ochre); }
+  .pn-wave i:nth-child(8) { height: 8px;  animation-delay: 0.98s; }
+
+  @keyframes pnWave {
+    0%, 100% { transform: scaleY(0.45); opacity: 0.7; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+
+  .pn-voice-quote {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 14.5px;
+    line-height: 1.48;
+    color: var(--ink);
+  }
+
+  .pn-caret {
+    display: inline-block;
+    width: 1.5px;
+    height: 13px;
+    background: var(--terracotta);
+    vertical-align: -2px;
+    margin-left: 2px;
+    animation: pnBlink 1.1s steps(2, end) infinite;
+  }
+
+  @keyframes pnBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* Search Spotlight Mini Frame */
+  .pn-search-stage {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pn-search-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--paper-elev);
+    border: 1px solid var(--rule);
+    border-radius: 9px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pn-kbd {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    background: var(--paper-soft);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 1px 6px;
+  }
+
+  .pn-search-thumb {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    box-shadow: var(--shadow-sm);
+    max-height: 122px;
+  }
+
+  .pn-search-thumb img {
+    display: block;
+    width: 100%;
+    height: 122px;
+    object-fit: cover;
+    object-position: center 13%;
+  }
+
+  /* Interactive Undoable AI Edit Strip */
+  .pn-ai-stage {
+    margin-top: auto;
+    background: var(--paper-elev);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 13px 14px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .pn-ai-paper-line {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .pn-ai-added {
+    background: rgba(53, 120, 212, 0.13);
+    border-bottom: 1.5px solid rgba(53, 120, 212, 0.45);
+    padding: 1px 4px;
+    border-radius: 4px;
+    transition: opacity 0.25s ease, background 0.25s ease;
+  }
+
+  .pn-ai-added.undone {
+    opacity: 0.35;
+    text-decoration: line-through;
+    background: transparent;
+    border-bottom-color: transparent;
+  }
+
+  .pn-ai-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .pn-mini-action {
+    border: 1px solid var(--rule);
+    background: var(--paper-soft);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+
+  .pn-mini-action:hover {
+    border-color: var(--crease);
+    background: var(--paper);
+  }
+
+  /* Interactive Sealed Privacy Card */
+  .pn-lock-stage {
+    margin-top: auto;
+    background: var(--paper-elev);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 13px 14px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .pn-secret-line {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+    filter: blur(4.5px);
+    user-select: none;
+    transition: filter 0.3s ease;
+  }
+
+  .pn-secret-line.revealed {
+    filter: blur(0);
+  }
+
+  /* Sculptural Everyday Craft Ribbon */
+  .pn-craft-ribbon {
+    grid-column: span 6;
+    margin-top: 2px;
+    background: var(--paper-elev);
+    border: 1px solid var(--rule);
+    border-radius: 15px;
+    padding: 14px 16px;
+  }
+
+  .pn-ribbon-kicker {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 0 0 10px;
+  }
+
+  .pn-ribbon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 14px;
+  }
+
+  .pn-ribbon-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 6px 4px;
+  }
+
+  .pn-ribbon-ic {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--rule);
+  }
+
+  .pn-ribbon-item b {
+    display: block;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 12.8px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .pn-ribbon-item span {
+    display: block;
+    font-size: 11.5px;
+    line-height: 1.42;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  .pn-skin-link {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: var(--terracotta);
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Closing invitation */
+  .pn-closing {
+    text-align: center;
+    padding: 34px 24px 28px;
+  }
+
+  .pn-closing-title {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(30px, 4.6vw, 44px);
+    line-height: 1.08;
+    color: var(--ink);
+  }
+
+  .pn-closing-title em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .pn-closing-sub {
+    margin: 10px auto 22px;
+    max-width: 460px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .pn-footer {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 620px) {
+    .pn-contrast-grid,
+    .pn-mv-grid,
+    .pn-brain-split,
+    .pn-identity-grid,
+    .pn-two-col,
+    .pn-pillars,
+    .pn-platforms,
+    .pn-bento-wide,
+    .pn-ribbon-grid {
+      grid-template-columns: 1fr;
+    }
+    .pn-bento-half {
+      grid-column: span 6;
+    }
+    .pn-bridge-flow {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .pn-folio[data-cols="2"] .pn-folio-grid {
+      grid-template-columns: 1fr;
+    }
+    .pn-folio[data-cols="2"] .pn-col-right {
+      border-left-width: 0;
+      border-top: 1.5px dashed var(--crease);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pn-pulse, .pn-wave i, .pn-caret { animation: none; }
+    .pn-folio, .pn-folio-grid, .pn-page-2, .pn-col-right, .pn-ink-path { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="pn-root" id="pnRoot" data-theme="paper">
+
+  <!-- ACT I: THE LIVING DESK COVER -->
+  <section class="pn-desk">
+    <nav class="pn-nav">
+      <a class="pn-brand" href="#top">
+        <span class="pn-mark" aria-hidden="true"></span>
+        <span>Personal Note</span>
+      </a>
+      <div class="pn-nav-actions">
+        <div class="pn-mode-toggle" role="group" aria-label="Surface theme">
+          <button type="button" class="pn-mode-btn active" data-set-theme="paper">Paper</button>
+          <button type="button" class="pn-mode-btn" data-set-theme="night">Night</button>
+        </div>
+        <a class="pn-cta-pill" href="#begin">Begin Writing</a>
+      </div>
+    </nav>
+
+    <header class="pn-hero-head" id="top">
+      <div class="pn-kicker">
+        <span class="pn-pulse" aria-hidden="true"></span>
+        <span>The Only Notebook That Breathes</span>
+      </div>
+      <h1 class="pn-h1">A page that <em>expands</em> with your mind — and <em>contracts</em> when you let go.</h1>
+      <p class="pn-lead">
+        Write in quiet Markdown. Sketch past the margin. Branch into real radial mind maps.
+        Bring your Obsidian vault in one click. Native on Mac, native on Linux, and ready on the Web.
+      </p>
+    </header>
+
+    <!-- Interactive Breathing Page Demonstration -->
+    <div class="pn-stage-bar" role="tablist" aria-label="Experience the breathing sheet">
+      <button type="button" class="pn-stage-btn" data-stage="quiet"><span class="pn-stage-dot"></span>Quiet · 1×1</button>
+      <button type="button" class="pn-stage-btn" data-stage="write"><span class="pn-stage-dot"></span>Write past edge · 1×2</button>
+      <button type="button" class="pn-stage-btn active" data-stage="draw"><span class="pn-stage-dot"></span>Draw past margin · 2×2</button>
+      <button type="button" class="pn-stage-btn" data-stage="contract"><span class="pn-stage-dot"></span>Let go · Fold back</button>
+    </div>
+
+    <div class="pn-sheet-wrap">
+      <div class="pn-sheet-meta">
+        <span>Living Sheet Preview · Click any breath above</span>
+        <span class="pn-grid-badge">Paper grid: <span id="gridReadout">2 × 2</span></span>
+      </div>
+
+      <div class="pn-folio" id="livingFolio" data-mode="draw" data-cols="2" data-rows="2">
+        <div class="pn-folio-top-bar">
+          <div class="pn-mini-tools">
+            <span class="pn-tool-chip pn-tool-write">Write</span>
+            <span class="pn-tool-chip pn-tool-draw">Draw</span>
+            <span class="pn-tool-chip">Pen</span>
+            <span class="pn-tool-chip">Highlight</span>
+          </div>
+          <span id="sheetStatus">Expanded in two dimensions</span>
+        </div>
+
+        <div class="pn-folio-grid">
+          <div class="pn-col-main">
+            <div class="pn-page-1">
+              <div class="pn-md-h"><span class="hash">#</span>The Lighthouse Keeper</div>
+              <p class="pn-prose">The idea came on the walk back from the harbour: what if the keeper <span class="pn-hl">never wanted the light to go out</span>?</p>
+              <div class="pn-check"><span class="pn-check-box done">✓</span><span>He writes the letters himself</span></div>
+              <div class="pn-check"><span class="pn-check-box"></span><span>Mara finds the first one in the storm</span></div>
+            </div>
+
+            <div class="pn-page-2">
+              <span class="pn-crease-tag">Page 2 · Unfolded</span>
+              <p class="pn-prose">Every night he leaves a page on the cliff path. Maybe the story starts with the last letter — and Old Tom knew all along.</p>
+              <p class="pn-prose" style="color: var(--ink-muted); margin-bottom: 0;">Keep going. The paper makes room.</p>
+            </div>
+          </div>
+
+          <div class="pn-col-right">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 6px;">
+              <span style="font-size:10px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--terracotta);">Right Margin · Unfolded</span>
+            </div>
+            <svg class="pn-ink-svg" viewBox="0 0 220 188" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Hand-drawn margin sketch crossing the boundary">
+              <!-- Sweeping cobalt arrow from the text margin -->
+              <path class="pn-ink-path" d="M 4 46 C 36 32, 62 36, 88 52" stroke="#3578d4" stroke-width="2.5" stroke-linecap="round"/>
+              <path class="pn-ink-path" d="M 80 44 L 90 53 L 77 56" stroke="#3578d4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Terracotta sketch box -->
+              <rect x="96" y="34" width="112" height="44" rx="10" stroke="#d95d39" stroke-width="2" fill="rgba(217,93,57,0.08)"/>
+              <text x="152" y="54" text-anchor="middle" fill="currentColor" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="13.5">The Beacon</text>
+              <text x="152" y="69" text-anchor="middle" fill="#d95d39" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">ACT III CLIMAX</text>
+              <!-- Branching organic curves -->
+              <path class="pn-ink-path" d="M 150 79 C 146 105, 102 108, 68 124" stroke="#4d9148" stroke-width="2.4" stroke-linecap="round"/>
+              <path class="pn-ink-path" d="M 154 79 C 162 106, 174 114, 178 136" stroke="#e09f24" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="54" cy="136" r="24" stroke="#4d9148" stroke-width="1.8" fill="rgba(77,145,72,0.08)"/>
+              <text x="54" y="140" text-anchor="middle" fill="currentColor" font-family="Newsreader, Georgia, serif" font-size="11.5">Harbour</text>
+              <rect x="134" y="138" width="76" height="29" rx="14.5" stroke="#e09f24" stroke-width="1.8" fill="rgba(224,159,36,0.10)"/>
+              <text x="172" y="156" text-anchor="middle" fill="currentColor" font-family="Newsreader, Georgia, serif" font-size="11.5">Mara's map</text>
+            </svg>
+            <div style="font-family:Newsreader,Georgia,serif; font-style:italic; font-size:11.5px; color:var(--ink-muted); margin-top:4px;">
+              Draw past the border — the sheet catches every stroke.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pn-sheet-caption" id="sheetCaption">
+        Words overflow downward. Ink sweeps past the margin. The notebook breathes open in both directions.
+      </div>
+    </div>
+
+    <div class="pn-hero-foot">
+      <a class="pn-btn-primary" href="https://github.com/abhisheksreesaila/personalnote/releases/download/v0.6.0-native-preview.1/pnote-mac-arm64.zip" download>Download for Mac</a>
+      <a class="pn-btn-secondary" href="https://github.com/abhisheksreesaila/personalnote/releases/download/v0.6.0-native-preview.1/pnote-linux-x86_64.tar.gz" download>Download for Linux</a>
+      <a class="pn-btn-secondary" href="https://github.com/abhisheksreesaila/personalnote#readme" target="_blank" rel="noopener">Open Web App</a>
+    </div>
+  </section>
+
+  <!-- ACT II: THE SOUL — MISSION & VISION -->
+  <section class="pn-plate">
+    <div class="pn-chapter">I · The Soul of Personal Note</div>
+    <h2 class="pn-h2">Never boxed in. Never lost in <em>empty space</em>.</h2>
+
+    <p class="pn-manifesto-quote">
+      "A living thought shouldn't collide with the edge of a narrow page — and it shouldn't drift unmoored in an endless void either. Personal Note gives your mind the exact warmth of real paper, and breathes open the instant you reach further."
+    </p>
+
+    <div class="pn-contrast-grid">
+      <div class="pn-contrast-card">
+        <div class="pn-contrast-label">Linear Note Apps · The Cage</div>
+        <p class="pn-contrast-text">A rigid vertical column. The second an idea wants to sketch in the margin, branch sideways, or connect visually, the margin shuts it down.</p>
+      </div>
+      <div class="pn-contrast-card">
+        <div class="pn-contrast-label">Infinite Whiteboards · The Void</div>
+        <p class="pn-contrast-text">A cold, boundaryless expanse with no gravity. Great for sticky notes, exhausting when you just want to sit down and write deeply.</p>
+      </div>
+    </div>
+
+    <div class="pn-mv-grid">
+      <div>
+        <h3 class="pn-mv-title"><span class="pn-mv-dot" style="background: var(--terracotta);"></span>Our Mission</h3>
+        <p class="pn-mv-body">To give human thought a sanctuary that moves at its own rhythm — a notebook with breathability at its core, where every page grows to honour your ambition and gently folds back to protect your clarity.</p>
+      </div>
+      <div>
+        <h3 class="pn-mv-title"><span class="pn-mv-dot" style="background: var(--teal);"></span>Our Vision</h3>
+        <p class="pn-mv-body">Left brain and right brain finally reunited on one sheet: effortless Markdown for the writer, freehand ink for the maker, and organic radial mind maps for the dreamer — owned locally by you forever.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT II-B: WHO THIS IS FOR — LEFT BRAIN × RIGHT BRAIN IDENTITY MIRROR -->
+  <section class="pn-soul-plate">
+    <div class="pn-chapter">II · Who This Is For</div>
+    <h2 class="pn-h2">You were never just <em>one kind</em> of thinker.</h2>
+    <p style="margin: 8px 0 0; font-size: 14.5px; color: var(--ink-soft); max-width: 620px;">
+      Personal Note isn't built for a persona in a pitch deck. It's built for the person whose mind refuses to live inside a single mode — sharp and structured one minute, visual and boundless the next.
+    </p>
+
+    <div class="pn-brain-split">
+      <div class="pn-brain-card pn-brain-left">
+        <div class="pn-brain-head">
+          <span class="pn-brain-tag" style="color: var(--cobalt);">Left Brain · Order &amp; Silence</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--cobalt)" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h12"/><path d="M4 18h14"/></svg>
+        </div>
+        <h3 class="pn-brain-title">The Writer &amp; Focus Seeker</h3>
+        <p class="pn-brain-copy">
+          You crave the calm ritual of plain Markdown, crisp structure, and a Focus Mode where every toolbar disappears until only your voice and the paper remain.
+        </p>
+        <div class="pn-brain-traits">
+          <span class="pn-trait-pill">Markdown flow</span>
+          <span class="pn-trait-pill">Deep focus</span>
+          <span class="pn-trait-pill">Clarity &amp; order</span>
+        </div>
+      </div>
+
+      <div class="pn-brain-amp" aria-hidden="true"><span>&amp;</span></div>
+
+      <div class="pn-brain-card pn-brain-right">
+        <div class="pn-brain-head">
+          <span class="pn-brain-tag" style="color: var(--terracotta);">Right Brain · Ink &amp; Radial Leap</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.8"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="7" r="2"/><circle cx="18.5" cy="18" r="2"/><circle cx="5.5" cy="17.5" r="2"/><path d="M14.2 10.2 17.4 7.4"/><path d="M9.7 10.4 6.7 8.2"/><path d="M14.2 13.8 17 16.5"/><path d="M9.8 13.8 7 16.2"/></svg>
+        </div>
+        <h3 class="pn-brain-title">The Sketcher &amp; Radial Dreamer</h3>
+        <p class="pn-brain-copy">
+          Then, mid-sentence, you need to grab a pen, draw past the border, or let a single spark bloom outward into colourful, curving radial mind maps.
+        </p>
+        <div class="pn-brain-traits">
+          <span class="pn-trait-pill">Freehand ink</span>
+          <span class="pn-trait-pill">Radial mind maps</span>
+          <span class="pn-trait-pill">Wild imagination</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pn-brain-bridge">
+      "Most apps ask you to leave half of your mind at the door. Personal Note is for the whole person — expanding when you explore, contracting when you distill."
+    </div>
+
+    <p class="pn-identity-kicker">You'll feel at home here if…</p>
+    <div class="pn-identity-grid">
+      <div class="pn-identity-card">
+        <div class="pn-identity-role"><span class="pn-mv-dot" style="background: var(--cobalt);"></span>You are a Markdown &amp; Focus thinker</div>
+        <p class="pn-identity-line">You love typing effortlessly without lifting your hands, shutting out the noise, and watching clean typography honour an honest thought.</p>
+      </div>
+      <div class="pn-identity-card">
+        <div class="pn-identity-role"><span class="pn-mv-dot" style="background: var(--terracotta);"></span>You think with a pen in the margins</div>
+        <p class="pn-identity-line">Words alone feel half-finished until you can underline a truth, sketch a diagram across the edge, and watch the sheet open to catch it.</p>
+      </div>
+      <div class="pn-identity-card">
+        <div class="pn-identity-role"><span class="pn-mv-dot" style="background: var(--ochre);"></span>Your ideas don't arrive in straight lines</div>
+        <p class="pn-identity-line">You brainstorm radially — connecting characters, systems, or life choices along living, colourful branches that unlock creative momentum.</p>
+      </div>
+      <div class="pn-identity-card">
+        <div class="pn-identity-role"><span class="pn-mv-dot" style="background: var(--sage);"></span>You believe your mind belongs to you</div>
+        <p class="pn-identity-line">You want a page that breathes with you, brings in your Obsidian vault in one click, and stays fast, local, and sovereign on Mac, Linux, or Web.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT III: WRITE IN FLOW · DRAW WITHOUT BORDERS -->
+  <section class="pn-two-col">
+    <article class="pn-shot-card">
+      <div>
+        <div class="pn-chapter">III · For People Who Write</div>
+        <h2 class="pn-shot-title">Effortless Markdown &amp; Focus Mode</h2>
+      </div>
+      <p class="pn-shot-desc">
+        Type naturally — headings, lists, and checkboxes form cleanly as you go. Press one key and every panel steps away until nothing exists except you, your words, and the breathing page.
+      </p>
+      <div class="pn-shot-frame">
+        <img src="assets/shot-focus.webp" alt="Personal Note Focus Mode showing Morning pages on clean warm paper">
+      </div>
+    </article>
+
+    <article class="pn-shot-card">
+      <div>
+        <div class="pn-chapter">IV · Ink Meets Language</div>
+        <h2 class="pn-shot-title">Draw Right Across the Page</h2>
+      </div>
+      <p class="pn-shot-desc">
+        Switch to Pen, Highlighter, Shapes, or Images right over your writing. Circle an idea, sketch a diagram past the margin — the sheet expands seamlessly to hold every stroke, then contracts when you erase.
+      </p>
+      <div class="pn-shot-frame">
+        <img src="assets/shot-note.webp" alt="Personal Note editor with Write, Draw, Pen, Red, Highlighter, Eraser, Rectangle, Ellipse and Text tools">
+      </div>
+    </article>
+  </section>
+
+  <!-- ACT IV: REAL MIND MAPS — RADIAL, UNLIMITED CREATIVITY -->
+  <section class="pn-mindmap-plate">
+    <div class="pn-radial-bg" aria-hidden="true"></div>
+    <div class="pn-mindmap-inner">
+      <div class="pn-mindmap-head">
+        <div class="pn-chapter" style="justify-content:center;">V · Built Into the Soul</div>
+        <h2 class="pn-h2">Real mind maps. <em>Radial, unlimited</em> creativity.</h2>
+        <p class="pn-mindmap-sub">
+          Not boxy flowcharts. Not an afterthought. Personal Note ships with real, organic mind maps — vibrant curving branches radiating from a living centre, unleashing left-brain language and right-brain imagination together like never before in a notebook.
+        </p>
+      </div>
+
+      <div class="pn-mindmap-shot">
+        <img src="assets/shot-map.webp" alt="Personal Note radial mind map for The book with organic green, gold, blue and teal curving branches">
+      </div>
+
+      <div class="pn-pillars">
+        <div class="pn-pillar">
+          <div class="pn-pillar-bar" style="background: var(--terracotta);"></div>
+          <h3>Radial Thinking Power</h3>
+          <p>Start with one word at the centre and let ideas bloom outward in every direction without linear friction.</p>
+        </div>
+        <div class="pn-pillar">
+          <div class="pn-pillar-bar" style="background: var(--ochre);"></div>
+          <h3>Left &amp; Right Brain</h3>
+          <p>Pair crisp language and structure with colour, organic curves, spatial memory, and pure creative association.</p>
+        </div>
+        <div class="pn-pillar">
+          <div class="pn-pillar-bar" style="background: var(--teal);"></div>
+          <h3>Brainstorming Unleashed</h3>
+          <p>Turn a fleeting spark into chapters, architectures, or life plans — all living side by side with your daily notes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT V: ONE-CLICK OBSIDIAN VAULT IMPORT -->
+  <section class="pn-obsidian-plate">
+    <div class="pn-chapter">VI · Bring Your Whole History</div>
+    <h2 class="pn-h2">Your Obsidian vault, imported in <em>one click</em>.</h2>
+    <p style="margin: 8px 0 0; font-size: 14px; color: var(--ink-soft); max-width: 600px;">
+      Already have years of notes in an Obsidian vault or backup? Point Personal Note at your folder or zip — notebooks, Markdown pages, <code style="font-size: 12.5px; background: var(--paper-soft); padding: 1px 5px; border-radius: 4px;">.canvas</code> boards, and attachments come right in. And you can export back to clean Markdown or full backups anytime. Zero lock-in.
+    </p>
+
+    <div class="pn-bridge-flow">
+      <div class="pn-bridge-node">
+        <strong>Your Obsidian Vault</strong>
+        <span>Folders · .md notes · .canvas · attachments/</span>
+      </div>
+      <div class="pn-bridge-arrow">
+        <span class="pn-bridge-pill">One Click →</span>
+        <span>Zero lock-in</span>
+      </div>
+      <div class="pn-bridge-node">
+        <strong>Personal Note</strong>
+        <span>Notebooks · Breathing Pages · Mind Maps</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT VI: EVERYWHERE YOU THINK — MAC, LINUX, WEB -->
+  <section class="pn-plate">
+    <div class="pn-chapter">VII · Crafted For Your Machine</div>
+    <h2 class="pn-h2">Native on Mac. Native on Linux. Ready on the Web.</h2>
+    <p style="margin: 8px 0 0; font-size: 14px; color: var(--ink-soft); max-width: 610px;">
+      Real native desktop craftsmanship where speed and silence matter, paired with a web app when you want your notebook from any browser.
+    </p>
+
+    <div class="pn-platforms">
+      <div class="pn-plat-card">
+        <div class="pn-plat-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8"/><path d="M12 17v3"/></svg>
+        </div>
+        <span class="pn-plat-tag">Native macOS</span>
+        <h3>Built for Mac</h3>
+        <p>True native speed, instant launch, offline-first, with Spotlight, Siri &amp; Shortcuts woven right in.</p>
+      </div>
+
+      <div class="pn-plat-card">
+        <div class="pn-plat-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9l3 3-3 3"/><path d="M13 15h4"/></svg>
+        </div>
+        <span class="pn-plat-tag">Native Linux</span>
+        <h3>Built for Linux</h3>
+        <p>First-class native desktop app with zero browser bloat. Your notes live locally in files you own.</p>
+      </div>
+
+      <div class="pn-plat-card">
+        <div class="pn-plat-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+        </div>
+        <span class="pn-plat-tag">Web App</span>
+        <h3>Open Anywhere</h3>
+        <p>The same breathing paper and mind maps in your browser, with seamless backup portability across devices.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT VIII: LIVING STUDIO BENTO — THE RHYTHM OF A REAL DAY -->
+  <section class="pn-plate">
+    <div class="pn-studio-head">
+      <div class="pn-chapter">VIII · The Rhythm of a Real Day</div>
+      <h2 class="pn-h2">Every instrument you need, alive in <em>one quiet studio</em>.</h2>
+      <p style="margin: 8px 0 0; font-size: 14px; color: var(--ink-soft); line-height: 1.58;">
+        Not a noisy checklist of buttons. Living tools built around how a creative mind actually moves from a whisper of an idea to finished work.
+      </p>
+    </div>
+
+    <div class="pn-bento">
+      <!-- WIDE HERO TILE: PARA SECOND BRAIN -->
+      <article class="pn-bento-card pn-bento-wide">
+        <div>
+          <div class="pn-bento-top" style="margin-bottom: 10px;">
+            <span class="pn-feat-ic t-terra" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+            </span>
+            <div>
+              <span class="pn-bento-eyebrow">Second Brain · Built In</span>
+              <h3 class="pn-bento-title">PARA Notebooks that keep your mind clear</h3>
+            </div>
+          </div>
+          <p class="pn-bento-copy">
+            Inspired by the famed Second Brain method. Catch raw thoughts in <b>Inbox</b>, then let your life settle naturally into <b>Projects</b>, <b>Areas</b>, <b>Resources</b>, and <b>Archive</b> — never hunting through nested folder mazes again.
+          </p>
+          <div class="pn-para-peek" id="paraPeek">
+            Projects · "The Lighthouse Keeper — Draft III, Q4 Launch Board"
+          </div>
+        </div>
+
+        <div class="pn-para-widget" role="tablist" aria-label="Explore PARA Second Brain shelves">
+          <button type="button" class="pn-para-row" data-para="inbox">
+            <span class="pn-para-left">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+              Inbox
+            </span>
+            <span class="pn-para-pill">3 sparks</span>
+          </button>
+          <button type="button" class="pn-para-row active" data-para="projects">
+            <span class="pn-para-left">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--ochre)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+              Projects
+            </span>
+            <span class="pn-para-pill">Active</span>
+          </button>
+          <button type="button" class="pn-para-row" data-para="areas">
+            <span class="pn-para-left">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              Areas
+            </span>
+            <span class="pn-para-pill">Ongoing</span>
+          </button>
+          <button type="button" class="pn-para-row" data-para="resources">
+            <span class="pn-para-left">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cobalt)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              Resources
+            </span>
+            <span class="pn-para-pill">Library</span>
+          </button>
+          <button type="button" class="pn-para-row" data-para="archive">
+            <span class="pn-para-left">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+              Archive
+            </span>
+            <span class="pn-para-pill">Kept safe</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- VOICE DICTATION -->
+      <article class="pn-bento-card pn-bento-half">
+        <div class="pn-bento-top">
+          <span class="pn-feat-ic t-sage" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+          </span>
+          <div>
+            <span class="pn-bento-eyebrow">Voice Dictation</span>
+            <h3 class="pn-bento-title">Speak before the thought fades</h3>
+          </div>
+        </div>
+        <p class="pn-bento-copy">
+          Pacing the room or staring out the window? Hold to talk and watch your spoken voice settle onto paper as clean prose.
+        </p>
+        <div class="pn-voice-stage">
+          <div class="pn-voice-bar">
+            <span class="pn-voice-pill">● Listening</span>
+            <span class="pn-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="pn-voice-quote">
+            “What if the keeper left the beacon burning so Mara would find her way back…”<span class="pn-caret" aria-hidden="true"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- INSTANT SEARCH BY WORD & MEANING -->
+      <article class="pn-bento-card pn-bento-half">
+        <div class="pn-bento-top">
+          <span class="pn-feat-ic t-ochre" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+          </span>
+          <div>
+            <span class="pn-bento-eyebrow">Word &amp; Meaning Search</span>
+            <h3 class="pn-bento-title">Find a spark by feeling, not filename</h3>
+          </div>
+        </div>
+        <p class="pn-bento-copy">
+          Jump across every notebook instantly — whether you remember the exact word or only the idea behind it.
+        </p>
+        <div class="pn-search-stage">
+          <div class="pn-search-bar">
+            <span>Search by word or meaning…</span>
+            <span class="pn-kbd">⌘ K</span>
+          </div>
+          <div class="pn-search-thumb">
+            <img src="assets/shot-search.webp" alt="Personal Note instant search across notes and notebooks">
+          </div>
+        </div>
+      </article>
+
+      <!-- AI ASSISTANTS (MCP) WITH UNDO -->
+      <article class="pn-bento-card pn-bento-half">
+        <div class="pn-bento-top">
+          <span class="pn-feat-ic t-cobalt" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
+          </span>
+          <div>
+            <span class="pn-bento-eyebrow">AI Assistants · MCP</span>
+            <h3 class="pn-bento-title">Help, only when you invite it</h3>
+          </div>
+        </div>
+        <p class="pn-bento-copy">
+          Let Claude or any MCP assistant read or draft with you — every edit arrives marked in blue, and one click takes it right back.
+        </p>
+        <div class="pn-ai-stage">
+          <div class="pn-ai-paper-line">
+            The harbour goes quiet at dusk. <span class="pn-ai-added" id="aiDiffSpan">Only the brass lantern on the cliff still turns.</span>
+          </div>
+          <div class="pn-ai-foot">
+            <span id="aiDiffLabel">Marked as assistant edit</span>
+            <button type="button" class="pn-mini-action" id="aiUndoBtn">Undo AI edit</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- LOCKED NOTES & OFFLINE PRIVACY -->
+      <article class="pn-bento-card pn-bento-half">
+        <div class="pn-bento-top">
+          <span class="pn-feat-ic t-teal" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+          </span>
+          <div>
+            <span class="pn-bento-eyebrow">Locked &amp; Local-First</span>
+            <h3 class="pn-bento-title">Some pages are only for you</h3>
+          </div>
+        </div>
+        <p class="pn-bento-copy">
+          No account to create. One local file you own. Seal personal notes behind a lock — closed even to AI assistants.
+        </p>
+        <div class="pn-lock-stage">
+          <div class="pn-secret-line" id="secretLine">
+            “Note to self: protect the mornings, finish chapter three before winter.”
+          </div>
+          <div class="pn-ai-foot">
+            <span id="lockLabel">Sealed · Hidden from AI</span>
+            <button type="button" class="pn-mini-action" id="lockToggleBtn">Peek</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- SCULPTURAL EVERYDAY CRAFT RIBBON -->
+      <div class="pn-craft-ribbon">
+        <p class="pn-ribbon-kicker">And the tactile craft woven into every sheet</p>
+        <div class="pn-ribbon-grid">
+          <div class="pn-ribbon-item">
+            <span class="pn-ribbon-ic t-terra" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </span>
+            <div>
+              <b>Breathing Pages</b>
+              <span>Unfolds in 2D as you reach, contracts when you prune.</span>
+            </div>
+          </div>
+          <div class="pn-ribbon-item">
+            <span class="pn-ribbon-ic t-ochre" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="19" cy="6" r="1.9"/><circle cx="5" cy="7" r="1.9"/><circle cx="18.5" cy="18" r="1.9"/><circle cx="5.5" cy="17.5" r="1.9"/><path d="M14.1 10.3 17.5 7.3"/><path d="M9.8 10.5 6.6 8.2"/><path d="M14.1 13.7 17 16.5"/><path d="M9.9 13.7 7 16.2"/></svg>
+            </span>
+            <div>
+              <b>Radial Mind Maps</b>
+              <span>Curving, colourful branches right inside the notebook.</span>
+            </div>
+          </div>
+          <div class="pn-ribbon-item">
+            <span class="pn-ribbon-ic t-sage" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2"/><path d="M17 4h2a1 1 0 0 1 1 1v2"/><path d="M20 17v2a1 1 0 0 1-1 1h-2"/><path d="M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
+            </span>
+            <div>
+              <b>Markdown &amp; Focus</b>
+              <span>Effortless writing; one key clears the whole screen.</span>
+            </div>
+          </div>
+          <div class="pn-ribbon-item">
+            <span class="pn-ribbon-ic t-cobalt" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+            </span>
+            <div>
+              <b>Pen, Highlighter &amp; Shapes</b>
+              <span>Sketch and annotate directly over your words.</span>
+            </div>
+          </div>
+          <div class="pn-ribbon-item">
+            <span class="pn-ribbon-ic t-terra" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+            </span>
+            <div>
+              <b>Siri, Shortcuts &amp; Spotlight</b>
+              <span>Capture a thought from anywhere on your Mac.</span>
+            </div>
+          </div>
+          <div class="pn-ribbon-item">
+            <span class="pn-ribbon-ic t-ochre" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg>
+            </span>
+            <div>
+              <b>Paper &amp; Night Skins</b>
+              <span>Sunlit paper by day, calm ink by night · <button type="button" class="pn-skin-link" id="ribbonSkinToggle">Try toggling</button></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT IX: THE CLOSING INVITATION -->
+  <section class="pn-desk pn-closing" id="begin">
+    <h2 class="pn-closing-title">Sit down. Take a <em>breath</em>. Begin.</h2>
+    <p class="pn-closing-sub">
+      For the writer, the sketcher, the radial dreamer — for both sides of your mind. No account to create, local on your machine, with pages that finally breathe with you.
+    </p>
+    <div class="pn-hero-foot" style="margin-top: 0;">
+      <a class="pn-btn-primary" href="https://github.com/abhisheksreesaila/personalnote/releases/download/v0.6.0-native-preview.1/pnote-mac-arm64.zip" download>Download for Mac</a>
+      <a class="pn-btn-secondary" href="https://github.com/abhisheksreesaila/personalnote/releases/download/v0.6.0-native-preview.1/pnote-linux-x86_64.tar.gz" download>Download for Linux</a>
+      <a class="pn-btn-secondary" href="https://github.com/abhisheksreesaila/personalnote#readme" target="_blank" rel="noopener">Run Web App</a>
+    </div>
+    <p style="margin: 14px 0 0; font-size: 12px; color: var(--ink-muted);">
+      Free native preview (Apple Silicon &amp; Linux x86_64) · <a href="https://github.com/abhisheksreesaila/personalnote/releases" target="_blank" rel="noopener" style="color: var(--ink-soft); text-underline-offset: 2px;">All releases</a> · <a href="https://github.com/abhisheksreesaila/personalnote" target="_blank" rel="noopener" style="color: var(--ink-soft); text-underline-offset: 2px;">GitHub</a>
+    </p>
+    <footer class="pn-footer">
+      <span>Personal Note · Crafted by <a href="https://omxlabs.tech" target="_blank" rel="noopener" style="color: inherit; text-underline-offset: 2px;">omxlabs</a></span>
+      <span>Mac · Linux · Web · Built with <a href="https://abhisheksreesaila.github.io/omxcode/" target="_blank" rel="noopener" style="color: inherit; text-underline-offset: 2px;">omxcode</a></span>
+    </footer>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('pnRoot');
+  var folio = document.getElementById('livingFolio');
+  var readout = document.getElementById('gridReadout');
+  var status = document.getElementById('sheetStatus');
+  var caption = document.getElementById('sheetCaption');
+  var stageBtns = Array.prototype.slice.call(document.querySelectorAll('.pn-stage-btn'));
+  var themeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-set-theme]'));
+
+  var stages = {
+    quiet: {
+      cols: '1',
+      rows: '1',
+      mode: 'quiet',
+      grid: '1 × 1',
+      status: 'Focus sheet · Calm margins',
+      caption: 'Every thought begins on a single, quiet sheet of paper — no clutter, no void.'
+    },
+    write: {
+      cols: '1',
+      rows: '2',
+      mode: 'write',
+      grid: '1 × 2',
+      status: 'Unfolded downward · Page 2 open',
+      caption: 'Write past the bottom edge and a second page breathes open to carry the thought.'
+    },
+    draw: {
+      cols: '2',
+      rows: '2',
+      mode: 'draw',
+      grid: '2 × 2',
+      status: 'Expanded in two dimensions',
+      caption: 'Words overflow downward. Ink sweeps past the margin. The notebook breathes open in both directions.'
+    },
+    contract: {
+      cols: '1',
+      rows: '1',
+      mode: 'contract',
+      grid: '1 × 1',
+      status: 'Folded back · Clarity restored',
+      caption: 'Edit, prune, or let an idea go — the extra pages gently fold away behind you.'
+    }
+  };
+
+  function setStage(key) {
+    var s = stages[key];
+    if (!s) return;
+    folio.setAttribute('data-cols', s.cols);
+    folio.setAttribute('data-rows', s.rows);
+    folio.setAttribute('data-mode', s.mode);
+    readout.textContent = s.grid;
+    status.textContent = s.status;
+    caption.textContent = s.caption;
+    stageBtns.forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-stage') === key);
+    });
+  }
+
+  var cycleOrder = ['draw', 'contract', 'quiet', 'write'];
+  var cycleIdx = 0;
+  var autoTimer = setInterval(function () {
+    cycleIdx = (cycleIdx + 1) % cycleOrder.length;
+    setStage(cycleOrder[cycleIdx]);
+  }, 4200);
+
+  stageBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+      setStage(btn.getAttribute('data-stage'));
+    });
+  });
+
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    document.body.setAttribute('data-theme', t);
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.setAttribute('content', t === 'night' ? '#0d0c0a' : '#dcd4c5');
+    themeBtns.forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-set-theme') === t);
+    });
+  }
+
+  themeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyTheme(btn.getAttribute('data-set-theme'));
+    });
+  });
+
+  var ribbonSkinToggle = document.getElementById('ribbonSkinToggle');
+  if (ribbonSkinToggle) {
+    ribbonSkinToggle.addEventListener('click', function () {
+      applyTheme(root.getAttribute('data-theme') === 'night' ? 'paper' : 'night');
+    });
+  }
+
+  /* Interactive PARA Second Brain shelf */
+  var paraPeek = document.getElementById('paraPeek');
+  var paraRows = Array.prototype.slice.call(document.querySelectorAll('[data-para]'));
+  var paraNotes = {
+    inbox: 'Inbox · "Morning walk voice note, Harbour sketch, Book quote"',
+    projects: 'Projects · "The Lighthouse Keeper — Draft III, Q4 Launch Board"',
+    areas: 'Areas · "Health & Running, Writing Craft, Family & Home"',
+    resources: 'Resources · "Architecture references, Radial mind map templates"',
+    archive: 'Archive · "2025 Essays, Completed launches — always searchable"'
+  };
+  paraRows.forEach(function (row) {
+    row.addEventListener('click', function () {
+      var key = row.getAttribute('data-para');
+      paraRows.forEach(function (r) { r.classList.toggle('active', r === row); });
+      if (paraPeek && paraNotes[key]) paraPeek.textContent = paraNotes[key];
+    });
+  });
+
+  /* Interactive Undoable AI Edit */
+  var aiUndoBtn = document.getElementById('aiUndoBtn');
+  var aiDiffSpan = document.getElementById('aiDiffSpan');
+  var aiDiffLabel = document.getElementById('aiDiffLabel');
+  if (aiUndoBtn && aiDiffSpan && aiDiffLabel) {
+    aiUndoBtn.addEventListener('click', function () {
+      var undone = aiDiffSpan.classList.toggle('undone');
+      aiUndoBtn.textContent = undone ? 'Restore edit' : 'Undo AI edit';
+      aiDiffLabel.textContent = undone ? 'Reverted cleanly to your words' : 'Marked as assistant edit';
+    });
+  }
+
+  /* Interactive Sealed Note Peek */
+  var lockToggleBtn = document.getElementById('lockToggleBtn');
+  var secretLine = document.getElementById('secretLine');
+  var lockLabel = document.getElementById('lockLabel');
+  if (lockToggleBtn && secretLine && lockLabel) {
+    lockToggleBtn.addEventListener('click', function () {
+      var revealed = secretLine.classList.toggle('revealed');
+      lockToggleBtn.textContent = revealed ? 'Seal again' : 'Peek';
+      lockLabel.textContent = revealed ? 'Unlocked by you · Local only' : 'Sealed · Hidden from AI';
+    });
+  }
+})();
+</script>
+</body>
+</html>
