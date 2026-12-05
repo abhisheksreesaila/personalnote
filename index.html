@@ -344,11 +344,26 @@
     justify-content: space-between;
     gap: 8px;
     width: 100%;
-    max-width: 640px;
+    max-width: 840px;
     font-size: 11.5px;
     font-weight: 600;
     color: var(--ink-muted);
     padding: 0 4px;
+    flex-wrap: wrap;
+  }
+
+  .pn-sheet-meta-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .pn-rec-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    flex-shrink: 0;
   }
 
   .pn-sheet-meta-right {
@@ -364,7 +379,7 @@
     font-family: inherit;
     font-size: 11px;
     font-weight: 600;
-    padding: 3px 9px;
+    padding: 3px 10px;
     border-radius: 999px;
     cursor: pointer;
     transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
@@ -386,12 +401,16 @@
     padding: 3px 10px;
     border-radius: 999px;
     font-size: 11px;
-    transition: border-color 0.25s ease, transform 0.25s ease;
+    transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+  }
+
+  .pn-grid-badge.expanded {
+    border-color: rgba(217, 93, 57, 0.55);
   }
 
   .pn-grid-badge.pulse {
     border-color: var(--terracotta);
-    transform: scale(1.06);
+    transform: scale(1.07);
   }
 
   .pn-grid-badge span {
@@ -399,296 +418,99 @@
     font-weight: 700;
   }
 
-  /* The breathing folio itself */
-  .pn-folio {
+  /* Authentic Recorded App Stage */
+  .pn-video-stage {
     width: 100%;
-    max-width: 390px;
-    background: var(--paper);
-    border-radius: 10px;
+    max-width: 840px;
+    aspect-ratio: 16 / 9;
+    background: #e6e2da;
+    border-radius: 14px;
     box-shadow: var(--shadow-lg);
     border: 1px solid var(--rule);
-    transition: max-width 0.42s cubic-bezier(0.22, 1.12, 0.36, 1),
-                box-shadow 0.35s ease,
-                border-color 0.28s ease;
     position: relative;
     overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.28s ease, box-shadow 0.28s ease;
   }
 
-  .pn-folio[data-cols="2"] {
-    max-width: 640px;
-  }
-
-  .pn-folio[data-edge="bottom"],
-  .pn-folio[data-edge="right"] {
+  .pn-video-stage.is-expanded {
     border-color: rgba(217, 93, 57, 0.55);
   }
 
-  .pn-folio-top-bar {
+  .pn-hero-video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .pn-video-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: rgba(29, 25, 21, 0.08);
+    pointer-events: none;
+  }
+
+  .pn-video-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--terracotta);
+    transition: width 0.08s linear;
+  }
+
+  .pn-video-overlay {
+    position: absolute;
+    inset: 0;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 9px 14px;
-    border-bottom: 1px solid var(--rule);
-    background: var(--paper-soft);
-    font-size: 11px;
-    color: var(--ink-muted);
-  }
-
-  .pn-mini-tools {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    flex-wrap: wrap;
-  }
-
-  .pn-tool-chip {
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-weight: 600;
-    font-size: 10.5px;
-    border: 1px solid var(--rule);
-    background: var(--paper);
-    color: var(--ink-soft);
-    transition: all 0.2s ease;
-  }
-
-  .pn-folio[data-mode="write"] .pn-tool-write,
-  .pn-folio[data-mode="quiet"] .pn-tool-write,
-  .pn-folio[data-mode="contract"] .pn-tool-write {
-    background: var(--ink);
-    color: var(--paper);
-    border-color: var(--ink);
-  }
-
-  .pn-folio[data-mode="draw"] .pn-tool-draw {
-    background: var(--terracotta);
-    color: #fff;
-    border-color: var(--terracotta);
-  }
-
-  .pn-folio[data-anim="erasing"] .pn-tool-write,
-  .pn-folio[data-anim="erasing"] .pn-tool-draw {
-    background: var(--paper);
-    color: var(--ink-soft);
-    border-color: var(--rule);
-  }
-
-  .pn-folio[data-anim="erasing"] .pn-tool-erase {
-    background: var(--terracotta);
-    color: #fff;
-    border-color: var(--terracotta);
-  }
-
-  .pn-folio-grid {
-    display: grid;
-    grid-template-columns: 1fr 0fr;
-    transition: grid-template-columns 0.42s cubic-bezier(0.22, 1.12, 0.36, 1);
-    position: relative;
-  }
-
-  .pn-folio[data-cols="2"] .pn-folio-grid {
-    grid-template-columns: 1.25fr 0.95fr;
-  }
-
-  .pn-col-main {
-    min-width: 0;
-  }
-
-  .pn-page-1 {
-    padding: 18px 20px 14px;
-    position: relative;
-  }
-
-  .pn-caret {
-    display: inline-block;
-    width: 2px;
-    height: 14px;
-    margin-left: 3px;
-    vertical-align: -2px;
-    background: var(--terracotta);
-    border-radius: 1px;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 18px;
+    pointer-events: none;
     opacity: 0;
+    transition: opacity 0.26s ease;
   }
 
-  @keyframes pn-caret-blink {
-    0%, 49% { opacity: 1; }
-    50%, 100% { opacity: 0.15; }
+  .pn-video-stage.is-ended .pn-video-overlay,
+  .pn-video-stage.is-paused .pn-video-overlay {
+    opacity: 1;
+    pointer-events: auto;
   }
 
-  .pn-folio[data-mode="quiet"][data-anim="typing"] .pn-caret-p1,
-  .pn-folio[data-mode="write"] .pn-caret-p2 {
-    animation: pn-caret-blink 0.72s infinite;
-  }
-
-  .pn-md-h {
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-weight: 700;
-    font-size: 19px;
-    letter-spacing: -0.02em;
-    margin: 0 0 8px;
-    color: var(--ink);
-  }
-
-  .pn-md-h .hash {
-    color: var(--ink-muted);
-    font-weight: 500;
-    margin-right: 4px;
-  }
-
-  .pn-prose {
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: 15px;
-    line-height: 1.62;
-    color: var(--ink);
-    margin: 0 0 7px;
-  }
-
-  .pn-hl {
-    background: rgba(224, 159, 36, 0.26);
-    padding: 1px 4px;
-    border-radius: 3px;
-  }
-
-  .pn-check {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: 14.5px;
-    color: var(--ink-soft);
-    margin: 4px 0;
-  }
-
-  .pn-check-box {
-    width: 13px;
-    height: 13px;
-    border-radius: 3px;
-    border: 1.5px solid var(--crease);
+  .pn-video-pill {
+    border: 1px solid rgba(29, 25, 21, 0.14);
+    background: rgba(255, 254, 251, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #1d1915;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(29, 25, 21, 0.16);
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    font-size: 9px;
-    flex-shrink: 0;
+    gap: 7px;
+    transition: transform 0.15s ease, background 0.15s ease;
   }
 
-  .pn-check-box.done {
-    background: var(--sage);
-    border-color: var(--sage);
-    color: #fff;
-  }
-
-  /* Expanding Page 2 (below) */
-  .pn-page-2 {
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    border-top: 0 dashed var(--crease);
-    padding: 0 20px;
-    transition: max-height 0.38s cubic-bezier(0.22, 1.1, 0.36, 1),
-                opacity 0.26s ease,
-                padding 0.34s ease,
-                border-top-width 0.2s ease,
-                border-top-color 0.25s ease,
-                background-color 0.25s ease;
-    position: relative;
-  }
-
-  .pn-folio[data-rows="2"] .pn-page-2 {
-    max-height: 185px;
-    opacity: 1;
-    border-top-width: 1.5px;
-    padding: 12px 20px 18px;
-  }
-
-  .pn-folio[data-edge="bottom"] .pn-page-2 {
-    border-top-color: var(--terracotta);
-    background-color: rgba(217, 93, 57, 0.045);
-  }
-
-  .pn-page-2 .pn-prose {
-    transition: opacity 0.28s ease, color 0.28s ease, transform 0.28s ease;
-  }
-
-  .pn-folio[data-anim="erasing"] .pn-page-2 .pn-prose {
-    opacity: 0.28;
-    text-decoration: line-through;
-    text-decoration-color: var(--terracotta);
-    transform: translateY(-2px);
-  }
-
-  .pn-crease-tag {
-    display: inline-block;
-    font-size: 9.5px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-    background: var(--paper-soft);
-    padding: 2px 8px;
-    border-radius: 999px;
-    margin-bottom: 7px;
-  }
-
-  /* Expanding Right Margin Page (2x2) */
-  .pn-col-right {
-    min-width: 0;
-    overflow: hidden;
-    border-left: 0 dashed var(--crease);
-    background: linear-gradient(135deg, rgba(217, 93, 57, 0.03), rgba(53, 120, 212, 0.04));
-    opacity: 0;
-    transition: opacity 0.3s ease 0.06s, border-left-width 0.2s ease, border-left-color 0.25s ease;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 16px 14px;
-  }
-
-  .pn-folio[data-cols="2"] .pn-col-right {
-    border-left-width: 1.5px;
-    opacity: 1;
-  }
-
-  .pn-folio[data-edge="right"] .pn-col-right {
-    border-left-color: var(--terracotta);
-  }
-
-  .pn-ink-svg {
-    width: 100%;
-    height: auto;
-    display: block;
-    transition: opacity 0.32s ease, transform 0.32s ease;
-  }
-
-  .pn-ink-path {
-    stroke-dasharray: 320;
-    stroke-dashoffset: 320;
-    transition: stroke-dashoffset 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
-  }
-
-  .pn-folio[data-cols="2"] .pn-ink-path {
-    stroke-dashoffset: 0;
-  }
-
-  .pn-folio[data-anim="erasing"] .pn-ink-svg {
-    opacity: 0.14;
-    transform: scale(0.95);
-  }
-
-  .pn-folio[data-anim="erasing"] .pn-ink-path {
-    stroke-dashoffset: 320;
-    transition-delay: 0s;
-    transition-duration: 0.32s;
+  .pn-video-pill:hover {
+    transform: translateY(-1px);
+    background: #fffefb;
   }
 
   .pn-sheet-caption {
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--ink-soft);
     text-align: center;
-    min-height: 20px;
+    min-height: 22px;
     font-style: italic;
     font-family: 'Newsreader', Georgia, serif;
+    max-width: 680px;
   }
 
   /* Platform quick badges in hero footer */
@@ -1771,17 +1593,9 @@
       grid-template-columns: 1fr;
       text-align: center;
     }
-    .pn-folio[data-cols="2"] .pn-folio-grid {
-      grid-template-columns: 1fr;
-    }
-    .pn-folio[data-cols="2"] .pn-col-right {
-      border-left-width: 0;
-      border-top: 1.5px dashed var(--crease);
-    }
   }
   @media (prefers-reduced-motion: reduce) {
     .pn-pulse, .pn-wave i, .pn-caret { animation: none; }
-    .pn-folio, .pn-folio-grid, .pn-page-2, .pn-col-right, .pn-ink-path { transition: none; }
   }
 </style>
 </head>
@@ -1816,79 +1630,50 @@
       </p>
     </header>
 
-    <!-- Interactive Breathing Page Demonstration -->
-    <div class="pn-stage-bar" role="tablist" aria-label="Experience the breathing sheet">
-      <button type="button" class="pn-stage-btn active" data-stage="quiet"><span class="pn-stage-dot"></span>Quiet · 1×1</button>
-      <button type="button" class="pn-stage-btn" data-stage="write"><span class="pn-stage-dot"></span>Write past edge · 1×2</button>
-      <button type="button" class="pn-stage-btn" data-stage="draw"><span class="pn-stage-dot"></span>Draw past margin · 2×2</button>
-      <button type="button" class="pn-stage-btn" data-stage="contract"><span class="pn-stage-dot"></span>Erase · Fold back</button>
+    <!-- Real-App Breathing Page Recording -->
+    <div class="pn-stage-bar" role="tablist" aria-label="Jump to a beat in the real app recording">
+      <button type="button" class="pn-stage-btn active" data-stage="start" data-seek="0"><span class="pn-stage-dot"></span>1 · Start at 1×1</button>
+      <button type="button" class="pn-stage-btn" data-stage="draw" data-seek="1.05"><span class="pn-stage-dot"></span>2 · Draw past edge</button>
+      <button type="button" class="pn-stage-btn" data-stage="expand" data-seek="3.15"><span class="pn-stage-dot"></span>3 · Page 2 unfolds (2×1)</button>
+      <button type="button" class="pn-stage-btn" data-stage="fold" data-seek="5.85"><span class="pn-stage-dot"></span>4 · Undo · Folds back</button>
     </div>
 
     <div class="pn-sheet-wrap">
       <div class="pn-sheet-meta">
-        <span>Living Sheet · Watch it breathe</span>
+        <span class="pn-sheet-meta-left">
+          <span class="pn-rec-dot" aria-hidden="true"></span>
+          <span>Recorded from Personal Note · Unedited</span>
+        </span>
         <span class="pn-sheet-meta-right">
-          <button type="button" class="pn-replay-btn" id="replayBreathBtn" title="Replay the 5-second expand &amp; fold animation">↻ Replay</button>
+          <button type="button" class="pn-replay-btn" id="replayBreathBtn" title="Replay the real-app recording">↻ Replay</button>
           <span class="pn-grid-badge" id="gridBadge">Paper grid: <span id="gridReadout">1 × 1</span></span>
         </span>
       </div>
 
-      <div class="pn-folio" id="livingFolio" data-mode="quiet" data-cols="1" data-rows="1" data-anim="typing">
-        <div class="pn-folio-top-bar">
-          <div class="pn-mini-tools">
-            <span class="pn-tool-chip pn-tool-write">Write</span>
-            <span class="pn-tool-chip pn-tool-draw">Draw</span>
-            <span class="pn-tool-chip pn-tool-erase">Erase</span>
-            <span class="pn-tool-chip">Highlight</span>
-          </div>
-          <span id="sheetStatus">Writing on a quiet 1×1 sheet…</span>
+      <div class="pn-video-stage" id="heroVideoStage">
+        <video
+          id="heroBreathVideo"
+          class="pn-hero-video"
+          autoplay
+          muted
+          playsinline
+          preload="auto"
+          poster="assets/hero-breath-poster.webp"
+          aria-label="Real screen recording of Personal Note expanding from 1 by 1 to 2 by 1 when drawing past the page edge, then folding back to 1 by 1 on Undo"
+        >
+          <source src="assets/hero-breath.webm" type="video/webm">
+          <source src="assets/hero-breath.mp4" type="video/mp4">
+        </video>
+        <div class="pn-video-overlay">
+          <button type="button" class="pn-video-pill" id="heroOverlayBtn">↻ Watch again</button>
         </div>
-
-        <div class="pn-folio-grid">
-          <div class="pn-col-main">
-            <div class="pn-page-1">
-              <div class="pn-md-h"><span class="hash">#</span>The Lighthouse Keeper</div>
-              <p class="pn-prose">The idea came on the walk back from the harbour: what if the keeper <span class="pn-hl">never wanted the light to go out</span>?</p>
-              <div class="pn-check"><span class="pn-check-box done">✓</span><span>He writes the letters himself</span></div>
-              <div class="pn-check"><span class="pn-check-box"></span><span>Mara finds the first one in the storm<span class="pn-caret pn-caret-p1" aria-hidden="true"></span></span></div>
-            </div>
-
-            <div class="pn-page-2">
-              <span class="pn-crease-tag">Page 2 · Unfolded</span>
-              <p class="pn-prose">Every night he leaves a page on the cliff path. Maybe the story starts with the last letter — and Old Tom knew all along.<span class="pn-caret pn-caret-p2" aria-hidden="true"></span></p>
-              <p class="pn-prose" style="color: var(--ink-muted); margin-bottom: 0;">Keep going. The paper makes room.</p>
-            </div>
-          </div>
-
-          <div class="pn-col-right">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 6px;">
-              <span style="font-size:10px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--terracotta);">Right Margin · Unfolded</span>
-            </div>
-            <svg class="pn-ink-svg" viewBox="0 0 220 188" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Hand-drawn margin sketch crossing the boundary">
-              <!-- Sweeping cobalt arrow from the text margin -->
-              <path class="pn-ink-path" d="M 4 46 C 36 32, 62 36, 88 52" stroke="#3578d4" stroke-width="2.5" stroke-linecap="round"/>
-              <path class="pn-ink-path" d="M 80 44 L 90 53 L 77 56" stroke="#3578d4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- Terracotta sketch box -->
-              <rect x="96" y="34" width="112" height="44" rx="10" stroke="#d95d39" stroke-width="2" fill="rgba(217,93,57,0.08)"/>
-              <text x="152" y="54" text-anchor="middle" fill="currentColor" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="13.5">The Beacon</text>
-              <text x="152" y="69" text-anchor="middle" fill="#d95d39" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">ACT III CLIMAX</text>
-              <!-- Branching organic curves -->
-              <path class="pn-ink-path" d="M 150 79 C 146 105, 102 108, 68 124" stroke="#4d9148" stroke-width="2.4" stroke-linecap="round"/>
-              <path class="pn-ink-path" d="M 154 79 C 162 106, 174 114, 178 136" stroke="#e09f24" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="54" cy="136" r="24" stroke="#4d9148" stroke-width="1.8" fill="rgba(77,145,72,0.08)"/>
-              <text x="54" y="140" text-anchor="middle" fill="currentColor" font-family="Newsreader, Georgia, serif" font-size="11.5">Harbour</text>
-              <rect x="134" y="138" width="76" height="29" rx="14.5" stroke="#e09f24" stroke-width="1.8" fill="rgba(224,159,36,0.10)"/>
-              <text x="172" y="156" text-anchor="middle" fill="currentColor" font-family="Newsreader, Georgia, serif" font-size="11.5">Mara's map</text>
-            </svg>
-            <div style="font-family:Newsreader,Georgia,serif; font-style:italic; font-size:11.5px; color:var(--ink-muted); margin-top:4px;">
-              Draw past the border — the sheet catches every stroke.
-            </div>
-          </div>
+        <div class="pn-video-progress" aria-hidden="true">
+          <div class="pn-video-progress-bar" id="heroProgressBar"></div>
         </div>
       </div>
 
       <div class="pn-sheet-caption" id="sheetCaption">
-        Start on one quiet page — then write or draw past any edge.
+        Starts on one quiet 1×1 sheet — warm paper, zero clutter.
       </div>
     </div>
 
@@ -2385,60 +2170,22 @@
 <script>
 (function () {
   var root = document.getElementById('pnRoot');
-  var folio = document.getElementById('livingFolio');
+  var video = document.getElementById('heroBreathVideo');
+  var videoStage = document.getElementById('heroVideoStage');
+  var progressBar = document.getElementById('heroProgressBar');
+  var overlayBtn = document.getElementById('heroOverlayBtn');
   var readout = document.getElementById('gridReadout');
   var gridBadge = document.getElementById('gridBadge');
-  var status = document.getElementById('sheetStatus');
   var caption = document.getElementById('sheetCaption');
   var replayBtn = document.getElementById('replayBreathBtn');
   var stageBtns = Array.prototype.slice.call(document.querySelectorAll('.pn-stage-btn'));
   var themeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-set-theme]'));
 
-  var stages = {
-    quiet: {
-      cols: '1',
-      rows: '1',
-      mode: 'quiet',
-      grid: '1 × 1',
-      status: 'Writing on a quiet 1×1 sheet…',
-      caption: 'Start on one quiet page — calm margins, zero clutter.'
-    },
-    write: {
-      cols: '1',
-      rows: '2',
-      mode: 'write',
-      edge: 'bottom',
-      grid: '1 × 2',
-      status: 'Crossed bottom edge → Page 2 unfolds',
-      caption: 'Write past the bottom edge — boom, a second page breathes open beneath you.'
-    },
-    draw: {
-      cols: '2',
-      rows: '2',
-      mode: 'draw',
-      edge: 'right',
-      grid: '2 × 2',
-      status: 'Drew past right margin → 2 × 2 unfolds',
-      caption: 'Sketch past the right margin — the sheet expands sideways to catch every stroke.'
-    },
-    contract: {
-      cols: '1',
-      rows: '1',
-      mode: 'contract',
-      grid: '1 × 1',
-      status: 'Empty pages folded away · Back to 1 × 1',
-      caption: 'Change your mind and delete the overflow — the extra pages shrink right back behind you.'
-    }
-  };
-
-  var demoTimers = [];
+  var EXPAND_AT = 2.967;
+  var FOLD_AT = 6.367;
   var badgeTimer = null;
-  var edgeTimer = null;
-
-  function clearDemoTimers() {
-    demoTimers.forEach(function (id) { clearTimeout(id); });
-    demoTimers = [];
-  }
+  var rafId = null;
+  var lastGrid = '1 × 1';
 
   function pulseBadge() {
     if (!gridBadge) return;
@@ -2451,98 +2198,161 @@
     }, 360);
   }
 
-  function flashEdge(edge) {
-    clearTimeout(edgeTimer);
-    if (!edge) {
-      folio.removeAttribute('data-edge');
-      return;
+  function syncVideoUI() {
+    if (!video) return;
+    var t = video.currentTime || 0;
+    var dur = (video.duration && isFinite(video.duration)) ? video.duration : 8.73;
+
+    if (progressBar) {
+      progressBar.style.width = Math.min(100, Math.max(0, (t / dur) * 100)).toFixed(2) + '%';
     }
-    folio.setAttribute('data-edge', edge);
-    edgeTimer = setTimeout(function () {
-      folio.removeAttribute('data-edge');
-    }, 520);
+
+    var expanded = t >= EXPAND_AT && t < FOLD_AT;
+    var grid = expanded ? '2 × 1' : '1 × 1';
+    if (readout && readout.textContent !== grid) {
+      readout.textContent = grid;
+    }
+    if (grid !== lastGrid) {
+      lastGrid = grid;
+      pulseBadge();
+    }
+    if (gridBadge) gridBadge.classList.toggle('expanded', expanded);
+    if (videoStage) videoStage.classList.toggle('is-expanded', expanded);
+
+    var stageKey = 'start';
+    var capText = 'Starts on one quiet 1×1 sheet — warm paper, zero clutter.';
+    if (t >= FOLD_AT) {
+      stageKey = 'fold';
+      capText = 'The extra page folds right back away — returning calmly to a single 1×1 sheet.';
+    } else if (t >= 5.3) {
+      stageKey = 'fold';
+      capText = 'Changed your mind? Click Undo to clear the overflow…';
+    } else if (t >= EXPAND_AT) {
+      stageKey = 'expand';
+      capText = 'Page 2 unfolds right underneath your drawing (2×1) with a crisp fold seam.';
+    } else if (t >= 0.85) {
+      stageKey = 'draw';
+      capText = 'Sketch right across the page boundary onto the desk — no setup, no mode switch.';
+    }
+
+    if (caption && caption.textContent !== capText) {
+      caption.textContent = capText;
+    }
+    stageBtns.forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-stage') === stageKey);
+    });
   }
 
-  function setStage(key, opts) {
-    var s = stages[key];
-    if (!s) return;
-    opts = opts || {};
-    var prevGrid = readout.textContent;
-    folio.setAttribute('data-cols', s.cols);
-    folio.setAttribute('data-rows', s.rows);
-    folio.setAttribute('data-mode', s.mode);
-    if (opts.anim) {
-      folio.setAttribute('data-anim', opts.anim);
+  function tickVideo() {
+    syncVideoUI();
+    if (video && !video.paused && !video.ended) {
+      rafId = requestAnimationFrame(tickVideo);
     } else {
-      folio.removeAttribute('data-anim');
+      rafId = null;
     }
-    flashEdge(opts.skipEdge ? null : s.edge);
-    readout.textContent = s.grid;
-    if (prevGrid !== s.grid) pulseBadge();
-    status.textContent = opts.status || s.status;
-    caption.textContent = opts.caption || s.caption;
-    stageBtns.forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-stage') === key);
+  }
+
+  function startTick() {
+    if (rafId == null) rafId = requestAnimationFrame(tickVideo);
+  }
+
+  function playFrom(sec) {
+    if (!video) return;
+    if (videoStage) {
+      videoStage.classList.remove('is-ended', 'is-paused');
+    }
+    try {
+      video.currentTime = sec;
+    } catch (e) {}
+    syncVideoUI();
+    var p = video.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(function () {
+        if (videoStage) videoStage.classList.add('is-paused');
+        if (overlayBtn) overlayBtn.textContent = '▶ Play recording';
+      });
+    }
+    startTick();
+  }
+
+  if (video) {
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      video.removeAttribute('autoplay');
+      video.pause();
+      if (videoStage) videoStage.classList.add('is-paused');
+      if (overlayBtn) overlayBtn.textContent = '▶ Play recording';
+    } else {
+      var p = video.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () {
+          if (videoStage) videoStage.classList.add('is-paused');
+          if (overlayBtn) overlayBtn.textContent = '▶ Play recording';
+        });
+      }
+      startTick();
+    }
+
+    video.addEventListener('play', function () {
+      if (videoStage) videoStage.classList.remove('is-ended', 'is-paused');
+      startTick();
+    });
+
+    video.addEventListener('pause', function () {
+      syncVideoUI();
+      if (!video.ended && videoStage) {
+        videoStage.classList.add('is-paused');
+        if (overlayBtn) overlayBtn.textContent = '▶ Resume';
+      }
+    });
+
+    video.addEventListener('ended', function () {
+      syncVideoUI();
+      if (videoStage) {
+        videoStage.classList.remove('is-paused');
+        videoStage.classList.add('is-ended');
+      }
+      if (overlayBtn) overlayBtn.textContent = '↻ Watch again';
+    });
+
+    video.addEventListener('timeupdate', syncVideoUI);
+    video.addEventListener('seeked', syncVideoUI);
+    video.addEventListener('loadedmetadata', syncVideoUI);
+  }
+
+  if (videoStage && video) {
+    videoStage.addEventListener('click', function () {
+      if (video.ended) {
+        playFrom(0);
+      } else if (video.paused) {
+        playFrom(video.currentTime || 0);
+      } else {
+        video.pause();
+      }
     });
   }
 
-  function showEraseBeat() {
-    folio.setAttribute('data-anim', 'erasing');
-    status.textContent = '⌫ Deleting overflow & margin drawing…';
-    caption.textContent = 'Changed your mind? Delete the extra text and sketch…';
-    stageBtns.forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-stage') === 'contract');
+  if (overlayBtn) {
+    overlayBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (video && !video.ended && video.paused && video.currentTime > 0.1) {
+        playFrom(video.currentTime);
+      } else {
+        playFrom(0);
+      }
     });
-  }
-
-  function playFiveSecondIntro() {
-    clearDemoTimers();
-    // 0.0s: Writing on a calm 1x1 sheet
-    setStage('quiet', { anim: 'typing', skipEdge: true });
-    // 0.55s: Cross bottom edge -> Page 2 snaps open (1x2)
-    demoTimers.push(setTimeout(function () {
-      setStage('write');
-    }, 550));
-    // 1.65s: Pen crosses right margin -> Right Margin snaps open (2x2) & sketch draws in
-    demoTimers.push(setTimeout(function () {
-      setStage('draw');
-    }, 1650));
-    // 3.15s: User changes mind -> deletes overflow text & erases drawing
-    demoTimers.push(setTimeout(function () {
-      showEraseBeat();
-    }, 3150));
-    // 3.85s: Extra pages fold cleanly back to 1x1 (settled end state — no endless loop)
-    demoTimers.push(setTimeout(function () {
-      setStage('contract', { anim: 'settled' });
-    }, 3850));
-  }
-
-  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) {
-    setStage('contract', { anim: 'settled', skipEdge: true });
-  } else {
-    playFiveSecondIntro();
   }
 
   if (replayBtn) {
     replayBtn.addEventListener('click', function () {
-      playFiveSecondIntro();
+      playFrom(0);
     });
   }
 
   stageBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      clearDemoTimers();
-      var target = btn.getAttribute('data-stage');
-      var isExpanded = folio.getAttribute('data-cols') === '2' || folio.getAttribute('data-rows') === '2';
-      if (target === 'contract' && isExpanded) {
-        showEraseBeat();
-        demoTimers.push(setTimeout(function () {
-          setStage('contract', { anim: 'settled' });
-        }, 520));
-      } else {
-        setStage(target);
-      }
+      var sec = parseFloat(btn.getAttribute('data-seek') || '0');
+      playFrom(isNaN(sec) ? 0 : sec);
     });
   });
 
