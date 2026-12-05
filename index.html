@@ -1658,11 +1658,11 @@
           muted
           playsinline
           preload="auto"
-          poster="assets/hero-breath-poster.webp"
+          poster="assets/hero-breath-poster.webp?v=2"
           aria-label="Real screen recording of Personal Note expanding from 1 by 1 to 2 by 1 when drawing past the page edge, then folding back to 1 by 1 on Undo"
         >
-          <source src="assets/hero-breath.webm" type="video/webm">
-          <source src="assets/hero-breath.mp4" type="video/mp4">
+          <source src="assets/hero-breath.webm?v=2" type="video/webm">
+          <source src="assets/hero-breath.mp4?v=2" type="video/mp4">
         </video>
         <div class="pn-video-overlay">
           <button type="button" class="pn-video-pill" id="heroOverlayBtn">↻ Watch again</button>
@@ -2181,7 +2181,7 @@
   var stageBtns = Array.prototype.slice.call(document.querySelectorAll('.pn-stage-btn'));
   var themeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-set-theme]'));
 
-  var EXPAND_AT = 2.967;
+  var EXPAND_AT = 3.000;
   var FOLD_AT = 6.367;
   var badgeTimer = null;
   var rafId = null;
