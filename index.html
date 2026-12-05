@@ -342,12 +342,38 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     width: 100%;
     max-width: 640px;
     font-size: 11.5px;
     font-weight: 600;
     color: var(--ink-muted);
     padding: 0 4px;
+  }
+
+  .pn-sheet-meta-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pn-replay-btn {
+    border: 1px solid var(--rule);
+    background: var(--paper-elev);
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  }
+
+  .pn-replay-btn:hover {
+    border-color: var(--terracotta);
+    color: var(--terracotta);
+    transform: translateY(-0.5px);
   }
 
   .pn-grid-badge {
@@ -360,6 +386,12 @@
     padding: 3px 10px;
     border-radius: 999px;
     font-size: 11px;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .pn-grid-badge.pulse {
+    border-color: var(--terracotta);
+    transform: scale(1.06);
   }
 
   .pn-grid-badge span {
@@ -375,7 +407,9 @@
     border-radius: 10px;
     box-shadow: var(--shadow-lg);
     border: 1px solid var(--rule);
-    transition: max-width 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s ease;
+    transition: max-width 0.42s cubic-bezier(0.22, 1.12, 0.36, 1),
+                box-shadow 0.35s ease,
+                border-color 0.28s ease;
     position: relative;
     overflow: hidden;
   }
@@ -384,10 +418,16 @@
     max-width: 640px;
   }
 
+  .pn-folio[data-edge="bottom"],
+  .pn-folio[data-edge="right"] {
+    border-color: rgba(217, 93, 57, 0.55);
+  }
+
   .pn-folio-top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     padding: 9px 14px;
     border-bottom: 1px solid var(--rule);
     background: var(--paper-soft);
@@ -399,6 +439,7 @@
     display: flex;
     align-items: center;
     gap: 5px;
+    flex-wrap: wrap;
   }
 
   .pn-tool-chip {
@@ -409,7 +450,7 @@
     border: 1px solid var(--rule);
     background: var(--paper);
     color: var(--ink-soft);
-    transition: all 0.25s ease;
+    transition: all 0.2s ease;
   }
 
   .pn-folio[data-mode="write"] .pn-tool-write,
@@ -426,10 +467,23 @@
     border-color: var(--terracotta);
   }
 
+  .pn-folio[data-anim="erasing"] .pn-tool-write,
+  .pn-folio[data-anim="erasing"] .pn-tool-draw {
+    background: var(--paper);
+    color: var(--ink-soft);
+    border-color: var(--rule);
+  }
+
+  .pn-folio[data-anim="erasing"] .pn-tool-erase {
+    background: var(--terracotta);
+    color: #fff;
+    border-color: var(--terracotta);
+  }
+
   .pn-folio-grid {
     display: grid;
     grid-template-columns: 1fr 0fr;
-    transition: grid-template-columns 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: grid-template-columns 0.42s cubic-bezier(0.22, 1.12, 0.36, 1);
     position: relative;
   }
 
@@ -444,6 +498,27 @@
   .pn-page-1 {
     padding: 18px 20px 14px;
     position: relative;
+  }
+
+  .pn-caret {
+    display: inline-block;
+    width: 2px;
+    height: 14px;
+    margin-left: 3px;
+    vertical-align: -2px;
+    background: var(--terracotta);
+    border-radius: 1px;
+    opacity: 0;
+  }
+
+  @keyframes pn-caret-blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.15; }
+  }
+
+  .pn-folio[data-mode="quiet"][data-anim="typing"] .pn-caret-p1,
+  .pn-folio[data-mode="write"] .pn-caret-p2 {
+    animation: pn-caret-blink 0.72s infinite;
   }
 
   .pn-md-h {
@@ -510,10 +585,12 @@
     overflow: hidden;
     border-top: 0 dashed var(--crease);
     padding: 0 20px;
-    transition: max-height 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.45s ease,
-                padding 0.55s ease,
-                border-top-width 0.3s ease;
+    transition: max-height 0.38s cubic-bezier(0.22, 1.1, 0.36, 1),
+                opacity 0.26s ease,
+                padding 0.34s ease,
+                border-top-width 0.2s ease,
+                border-top-color 0.25s ease,
+                background-color 0.25s ease;
     position: relative;
   }
 
@@ -522,6 +599,22 @@
     opacity: 1;
     border-top-width: 1.5px;
     padding: 12px 20px 18px;
+  }
+
+  .pn-folio[data-edge="bottom"] .pn-page-2 {
+    border-top-color: var(--terracotta);
+    background-color: rgba(217, 93, 57, 0.045);
+  }
+
+  .pn-page-2 .pn-prose {
+    transition: opacity 0.28s ease, color 0.28s ease, transform 0.28s ease;
+  }
+
+  .pn-folio[data-anim="erasing"] .pn-page-2 .pn-prose {
+    opacity: 0.28;
+    text-decoration: line-through;
+    text-decoration-color: var(--terracotta);
+    transform: translateY(-2px);
   }
 
   .pn-crease-tag {
@@ -544,7 +637,7 @@
     border-left: 0 dashed var(--crease);
     background: linear-gradient(135deg, rgba(217, 93, 57, 0.03), rgba(53, 120, 212, 0.04));
     opacity: 0;
-    transition: opacity 0.5s ease 0.15s, border-left-width 0.3s ease;
+    transition: opacity 0.3s ease 0.06s, border-left-width 0.2s ease, border-left-color 0.25s ease;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -557,20 +650,36 @@
     opacity: 1;
   }
 
+  .pn-folio[data-edge="right"] .pn-col-right {
+    border-left-color: var(--terracotta);
+  }
+
   .pn-ink-svg {
     width: 100%;
     height: auto;
     display: block;
+    transition: opacity 0.32s ease, transform 0.32s ease;
   }
 
   .pn-ink-path {
     stroke-dasharray: 320;
     stroke-dashoffset: 320;
-    transition: stroke-dashoffset 0.9s cubic-bezier(0.25, 1, 0.5, 1) 0.25s;
+    transition: stroke-dashoffset 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
   }
 
   .pn-folio[data-cols="2"] .pn-ink-path {
     stroke-dashoffset: 0;
+  }
+
+  .pn-folio[data-anim="erasing"] .pn-ink-svg {
+    opacity: 0.14;
+    transform: scale(0.95);
+  }
+
+  .pn-folio[data-anim="erasing"] .pn-ink-path {
+    stroke-dashoffset: 320;
+    transition-delay: 0s;
+    transition-duration: 0.32s;
   }
 
   .pn-sheet-caption {
@@ -1709,27 +1818,30 @@
 
     <!-- Interactive Breathing Page Demonstration -->
     <div class="pn-stage-bar" role="tablist" aria-label="Experience the breathing sheet">
-      <button type="button" class="pn-stage-btn" data-stage="quiet"><span class="pn-stage-dot"></span>Quiet · 1×1</button>
+      <button type="button" class="pn-stage-btn active" data-stage="quiet"><span class="pn-stage-dot"></span>Quiet · 1×1</button>
       <button type="button" class="pn-stage-btn" data-stage="write"><span class="pn-stage-dot"></span>Write past edge · 1×2</button>
-      <button type="button" class="pn-stage-btn active" data-stage="draw"><span class="pn-stage-dot"></span>Draw past margin · 2×2</button>
-      <button type="button" class="pn-stage-btn" data-stage="contract"><span class="pn-stage-dot"></span>Let go · Fold back</button>
+      <button type="button" class="pn-stage-btn" data-stage="draw"><span class="pn-stage-dot"></span>Draw past margin · 2×2</button>
+      <button type="button" class="pn-stage-btn" data-stage="contract"><span class="pn-stage-dot"></span>Erase · Fold back</button>
     </div>
 
     <div class="pn-sheet-wrap">
       <div class="pn-sheet-meta">
-        <span>Living Sheet Preview · Click any breath above</span>
-        <span class="pn-grid-badge">Paper grid: <span id="gridReadout">2 × 2</span></span>
+        <span>Living Sheet · Watch it breathe</span>
+        <span class="pn-sheet-meta-right">
+          <button type="button" class="pn-replay-btn" id="replayBreathBtn" title="Replay the 5-second expand &amp; fold animation">↻ Replay</button>
+          <span class="pn-grid-badge" id="gridBadge">Paper grid: <span id="gridReadout">1 × 1</span></span>
+        </span>
       </div>
 
-      <div class="pn-folio" id="livingFolio" data-mode="draw" data-cols="2" data-rows="2">
+      <div class="pn-folio" id="livingFolio" data-mode="quiet" data-cols="1" data-rows="1" data-anim="typing">
         <div class="pn-folio-top-bar">
           <div class="pn-mini-tools">
             <span class="pn-tool-chip pn-tool-write">Write</span>
             <span class="pn-tool-chip pn-tool-draw">Draw</span>
-            <span class="pn-tool-chip">Pen</span>
+            <span class="pn-tool-chip pn-tool-erase">Erase</span>
             <span class="pn-tool-chip">Highlight</span>
           </div>
-          <span id="sheetStatus">Expanded in two dimensions</span>
+          <span id="sheetStatus">Writing on a quiet 1×1 sheet…</span>
         </div>
 
         <div class="pn-folio-grid">
@@ -1738,12 +1850,12 @@
               <div class="pn-md-h"><span class="hash">#</span>The Lighthouse Keeper</div>
               <p class="pn-prose">The idea came on the walk back from the harbour: what if the keeper <span class="pn-hl">never wanted the light to go out</span>?</p>
               <div class="pn-check"><span class="pn-check-box done">✓</span><span>He writes the letters himself</span></div>
-              <div class="pn-check"><span class="pn-check-box"></span><span>Mara finds the first one in the storm</span></div>
+              <div class="pn-check"><span class="pn-check-box"></span><span>Mara finds the first one in the storm<span class="pn-caret pn-caret-p1" aria-hidden="true"></span></span></div>
             </div>
 
             <div class="pn-page-2">
               <span class="pn-crease-tag">Page 2 · Unfolded</span>
-              <p class="pn-prose">Every night he leaves a page on the cliff path. Maybe the story starts with the last letter — and Old Tom knew all along.</p>
+              <p class="pn-prose">Every night he leaves a page on the cliff path. Maybe the story starts with the last letter — and Old Tom knew all along.<span class="pn-caret pn-caret-p2" aria-hidden="true"></span></p>
               <p class="pn-prose" style="color: var(--ink-muted); margin-bottom: 0;">Keep going. The paper makes room.</p>
             </div>
           </div>
@@ -1776,7 +1888,7 @@
       </div>
 
       <div class="pn-sheet-caption" id="sheetCaption">
-        Words overflow downward. Ink sweeps past the margin. The notebook breathes open in both directions.
+        Start on one quiet page — then write or draw past any edge.
       </div>
     </div>
 
@@ -2275,8 +2387,10 @@
   var root = document.getElementById('pnRoot');
   var folio = document.getElementById('livingFolio');
   var readout = document.getElementById('gridReadout');
+  var gridBadge = document.getElementById('gridBadge');
   var status = document.getElementById('sheetStatus');
   var caption = document.getElementById('sheetCaption');
+  var replayBtn = document.getElementById('replayBreathBtn');
   var stageBtns = Array.prototype.slice.call(document.querySelectorAll('.pn-stage-btn'));
   var themeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-set-theme]'));
 
@@ -2286,63 +2400,149 @@
       rows: '1',
       mode: 'quiet',
       grid: '1 × 1',
-      status: 'Focus sheet · Calm margins',
-      caption: 'Every thought begins on a single, quiet sheet of paper — no clutter, no void.'
+      status: 'Writing on a quiet 1×1 sheet…',
+      caption: 'Start on one quiet page — calm margins, zero clutter.'
     },
     write: {
       cols: '1',
       rows: '2',
       mode: 'write',
+      edge: 'bottom',
       grid: '1 × 2',
-      status: 'Unfolded downward · Page 2 open',
-      caption: 'Write past the bottom edge and a second page breathes open to carry the thought.'
+      status: 'Crossed bottom edge → Page 2 unfolds',
+      caption: 'Write past the bottom edge — boom, a second page breathes open beneath you.'
     },
     draw: {
       cols: '2',
       rows: '2',
       mode: 'draw',
+      edge: 'right',
       grid: '2 × 2',
-      status: 'Expanded in two dimensions',
-      caption: 'Words overflow downward. Ink sweeps past the margin. The notebook breathes open in both directions.'
+      status: 'Drew past right margin → 2 × 2 unfolds',
+      caption: 'Sketch past the right margin — the sheet expands sideways to catch every stroke.'
     },
     contract: {
       cols: '1',
       rows: '1',
       mode: 'contract',
       grid: '1 × 1',
-      status: 'Folded back · Clarity restored',
-      caption: 'Edit, prune, or let an idea go — the extra pages gently fold away behind you.'
+      status: 'Empty pages folded away · Back to 1 × 1',
+      caption: 'Change your mind and delete the overflow — the extra pages shrink right back behind you.'
     }
   };
 
-  function setStage(key) {
+  var demoTimers = [];
+  var badgeTimer = null;
+  var edgeTimer = null;
+
+  function clearDemoTimers() {
+    demoTimers.forEach(function (id) { clearTimeout(id); });
+    demoTimers = [];
+  }
+
+  function pulseBadge() {
+    if (!gridBadge) return;
+    gridBadge.classList.remove('pulse');
+    void gridBadge.offsetWidth;
+    gridBadge.classList.add('pulse');
+    clearTimeout(badgeTimer);
+    badgeTimer = setTimeout(function () {
+      gridBadge.classList.remove('pulse');
+    }, 360);
+  }
+
+  function flashEdge(edge) {
+    clearTimeout(edgeTimer);
+    if (!edge) {
+      folio.removeAttribute('data-edge');
+      return;
+    }
+    folio.setAttribute('data-edge', edge);
+    edgeTimer = setTimeout(function () {
+      folio.removeAttribute('data-edge');
+    }, 520);
+  }
+
+  function setStage(key, opts) {
     var s = stages[key];
     if (!s) return;
+    opts = opts || {};
+    var prevGrid = readout.textContent;
     folio.setAttribute('data-cols', s.cols);
     folio.setAttribute('data-rows', s.rows);
     folio.setAttribute('data-mode', s.mode);
+    if (opts.anim) {
+      folio.setAttribute('data-anim', opts.anim);
+    } else {
+      folio.removeAttribute('data-anim');
+    }
+    flashEdge(opts.skipEdge ? null : s.edge);
     readout.textContent = s.grid;
-    status.textContent = s.status;
-    caption.textContent = s.caption;
+    if (prevGrid !== s.grid) pulseBadge();
+    status.textContent = opts.status || s.status;
+    caption.textContent = opts.caption || s.caption;
     stageBtns.forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-stage') === key);
     });
   }
 
-  var cycleOrder = ['draw', 'contract', 'quiet', 'write'];
-  var cycleIdx = 0;
-  var autoTimer = setInterval(function () {
-    cycleIdx = (cycleIdx + 1) % cycleOrder.length;
-    setStage(cycleOrder[cycleIdx]);
-  }, 4200);
+  function showEraseBeat() {
+    folio.setAttribute('data-anim', 'erasing');
+    status.textContent = '⌫ Deleting overflow & margin drawing…';
+    caption.textContent = 'Changed your mind? Delete the extra text and sketch…';
+    stageBtns.forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-stage') === 'contract');
+    });
+  }
+
+  function playFiveSecondIntro() {
+    clearDemoTimers();
+    // 0.0s: Writing on a calm 1x1 sheet
+    setStage('quiet', { anim: 'typing', skipEdge: true });
+    // 0.55s: Cross bottom edge -> Page 2 snaps open (1x2)
+    demoTimers.push(setTimeout(function () {
+      setStage('write');
+    }, 550));
+    // 1.65s: Pen crosses right margin -> Right Margin snaps open (2x2) & sketch draws in
+    demoTimers.push(setTimeout(function () {
+      setStage('draw');
+    }, 1650));
+    // 3.15s: User changes mind -> deletes overflow text & erases drawing
+    demoTimers.push(setTimeout(function () {
+      showEraseBeat();
+    }, 3150));
+    // 3.85s: Extra pages fold cleanly back to 1x1 (settled end state — no endless loop)
+    demoTimers.push(setTimeout(function () {
+      setStage('contract', { anim: 'settled' });
+    }, 3850));
+  }
+
+  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    setStage('contract', { anim: 'settled', skipEdge: true });
+  } else {
+    playFiveSecondIntro();
+  }
+
+  if (replayBtn) {
+    replayBtn.addEventListener('click', function () {
+      playFiveSecondIntro();
+    });
+  }
 
   stageBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      if (autoTimer) {
-        clearInterval(autoTimer);
-        autoTimer = null;
+      clearDemoTimers();
+      var target = btn.getAttribute('data-stage');
+      var isExpanded = folio.getAttribute('data-cols') === '2' || folio.getAttribute('data-rows') === '2';
+      if (target === 'contract' && isExpanded) {
+        showEraseBeat();
+        demoTimers.push(setTimeout(function () {
+          setStage('contract', { anim: 'settled' });
+        }, 520));
+      } else {
+        setStage(target);
       }
-      setStage(btn.getAttribute('data-stage'));
     });
   });
 
