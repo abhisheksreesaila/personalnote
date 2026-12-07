@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personal Note — The Only Notebook That Breathes</title>
-<meta name="description" content="A notebook whose pages expand with your mind and contract when you let go. Live Markdown & Focus mode, freehand ink, real radial mind maps, one-click Obsidian vault import, and PARA Second Brain notebooks — native on Mac, native on Linux, and ready on the Web.">
+<meta name="description" content="A notebook whose pages expand with your mind and contract when you let go. Line-by-line Markdown & Focus mode, freehand ink, organic radial mind maps, PARA Second Brain, local AI & voice — built in Mojo (~10 MB native binary) for Mac, Linux & Web.">
+<link rel="canonical" href="https://personalnote.app/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Personal Note — The Only Notebook That Breathes">
-<meta property="og:description" content="A page that expands with your mind — and contracts when you let go. Markdown, drawing, real radial mind maps, and one-click Obsidian import. Native on Mac, Linux & Web.">
-<meta property="og:url" content="https://abhisheksreesaila.github.io/personalnote/">
-<meta property="og:image" content="https://abhisheksreesaila.github.io/personalnote/assets/shot-map.webp">
+<meta property="og:description" content="A page that expands with your mind — and contracts when you let go. Line-by-line Markdown, Focus mode, organic radial mind maps, PARA, and local AI in a ~10 MB native Mojo app.">
+<meta property="og:url" content="https://personalnote.app/">
+<meta property="og:image" content="https://personalnote.app/assets/shot-map.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Personal Note — The Only Notebook That Breathes">
-<meta name="twitter:description" content="Write in quiet Markdown. Sketch past the margin. Branch into real radial mind maps. Native on Mac, native on Linux, and ready on the Web.">
-<meta name="twitter:image" content="https://abhisheksreesaila.github.io/personalnote/assets/shot-map.webp">
+<meta name="twitter:description" content="Write in quiet line-by-line Markdown. Sketch past the margin. Branch into organic radial mind maps. Built in Mojo (~10 MB) for Mac & Linux.">
+<meta name="twitter:image" content="https://personalnote.app/assets/shot-map.webp">
 <meta name="theme-color" content="#ddd5c6">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -136,7 +138,7 @@
     align-items: center;
     gap: 9px;
     background: var(--paper-elev);
-    padding: 7px 14px 7px 10px;
+    padding: 5px 14px 5px 6px;
     border-radius: 999px;
     border: 1px solid var(--rule);
     box-shadow: var(--shadow-sm);
@@ -146,25 +148,13 @@
     text-decoration: none;
   }
 
-  .pn-mark {
-    width: 18px;
-    height: 20px;
-    border-radius: 4px;
-    background: var(--ink);
-    position: relative;
-    display: inline-block;
+  .pn-brand-icon {
+    width: 26px;
+    height: 26px;
+    display: block;
     flex-shrink: 0;
-  }
-
-  .pn-mark::after {
-    content: "";
-    position: absolute;
-    left: 4px;
-    top: 3px;
-    bottom: 3px;
-    width: 2px;
-    border-radius: 1px;
-    background: var(--terracotta);
+    border-radius: 6px;
+    filter: drop-shadow(0 1px 2px rgba(29, 25, 21, 0.16));
   }
 
   .pn-nav-actions {
@@ -1561,6 +1551,176 @@
     color: var(--ink-soft);
   }
 
+  /* Quiet hero engineering strip */
+  .pn-hero-specs {
+    margin-top: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .pn-hero-specs strong {
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  .pn-spec-sep {
+    opacity: 0.45;
+  }
+
+  /* Compact feature pills for Write/Draw & Studio cards */
+  .pn-micro-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .pn-micro-pill {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    background: var(--paper-soft);
+    border: 1px solid var(--rule);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+
+  /* Dedicated PARA Second Brain Spotlight */
+  .pn-para-plate {
+    background: linear-gradient(155deg, var(--paper) 0%, rgba(217, 93, 57, 0.045) 55%, rgba(224, 159, 36, 0.055) 100%);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-card);
+    padding: 28px 26px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pn-para-spotlight {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    gap: 18px;
+    align-items: center;
+  }
+
+  .pn-para-steps {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .pn-para-step {
+    background: var(--paper-elev);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 10px 11px;
+  }
+
+  .pn-para-step-k {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .pn-para-step strong {
+    display: block;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .pn-para-step span {
+    display: block;
+    font-size: 11.5px;
+    line-height: 1.42;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  /* Under the Hood: Mojo Performance & Typography Craft */
+  .pn-perf-grid {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .pn-perf-card {
+    background: var(--paper-soft);
+    border: 1px solid var(--rule);
+    border-radius: 13px;
+    padding: 15px 15px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .pn-perf-bar {
+    height: 3px;
+    width: 26px;
+    border-radius: 999px;
+    margin-bottom: 5px;
+  }
+
+  .pn-perf-val {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+
+  .pn-perf-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .pn-perf-sub {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .pn-tech-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 2px;
+  }
+
+  .pn-tech-chip {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    background: var(--paper-elev);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 2px 8px;
+  }
+
+  .pn-closing-icon {
+    width: 48px;
+    height: 48px;
+    display: block;
+    margin: 0 auto 12px;
+    border-radius: 11px;
+    filter: drop-shadow(0 6px 16px rgba(29, 25, 21, 0.16));
+  }
+
   .pn-footer {
     margin-top: 24px;
     padding-top: 16px;
@@ -1574,6 +1734,13 @@
     color: var(--ink-muted);
   }
 
+  @media (max-width: 780px) {
+    .pn-perf-grid,
+    .pn-para-steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   @media (max-width: 620px) {
     .pn-contrast-grid,
     .pn-mv-grid,
@@ -1582,6 +1749,7 @@
     .pn-two-col,
     .pn-pillars,
     .pn-platforms,
+    .pn-para-spotlight,
     .pn-bento-wide,
     .pn-ribbon-grid {
       grid-template-columns: 1fr;
@@ -1606,7 +1774,7 @@
   <section class="pn-desk">
     <nav class="pn-nav">
       <a class="pn-brand" href="#top">
-        <span class="pn-mark" aria-hidden="true"></span>
+        <img class="pn-brand-icon" src="assets/app-icon.png" alt="" width="26" height="26">
         <span>Personal Note</span>
       </a>
       <div class="pn-nav-actions">
@@ -1680,7 +1848,18 @@
     <div class="pn-hero-foot">
       <a class="pn-btn-primary" href="https://github.com/abhisheksreesaila/personalnote/releases/download/v0.6.1/pnote-mac-arm64.zip" download>Download for Mac</a>
       <a class="pn-btn-secondary" href="https://github.com/abhisheksreesaila/personalnote/releases/download/v0.6.1/pnote-linux-x86_64.tar.gz" download>Download for Linux</a>
-      <a class="pn-btn-secondary" href="https://github.com/abhisheksreesaila/personalnote#readme" target="_blank" rel="noopener">Open Web App</a>
+      <a class="pn-btn-secondary" href="https://github.com/abhisheksreesaila/personalnote#readme" target="_blank" rel="noopener">Run Locally on Web</a>
+    </div>
+    <div class="pn-hero-specs" aria-label="Technical highlights">
+      <span><strong>~10 MB</strong> native binary</span>
+      <span class="pn-spec-sep" aria-hidden="true">·</span>
+      <span>Written in <strong>Mojo</strong></span>
+      <span class="pn-spec-sep" aria-hidden="true">·</span>
+      <span>Zero Electron</span>
+      <span class="pn-spec-sep" aria-hidden="true">·</span>
+      <span>Local SQLite</span>
+      <span class="pn-spec-sep" aria-hidden="true">·</span>
+      <span>Signed &amp; notarized</span>
     </div>
   </section>
 
@@ -1785,16 +1964,22 @@
     </div>
   </section>
 
-  <!-- ACT III: WRITE IN FLOW · DRAW WITHOUT BORDERS -->
+  <!-- ACT III & IV: LINE-BY-LINE MARKDOWN & FOCUS · DRAW WITHOUT BORDERS -->
   <section class="pn-two-col">
     <article class="pn-shot-card">
       <div>
         <div class="pn-chapter">III · For People Who Write</div>
-        <h2 class="pn-shot-title">Effortless Markdown &amp; Focus Mode</h2>
+        <h2 class="pn-shot-title">Line-by-Line Markdown &amp; Focus Mode</h2>
       </div>
       <p class="pn-shot-desc">
-        Type naturally — headings, lists, and checkboxes form cleanly as you go. Press one key and every panel steps away until nothing exists except you, your words, and the breathing page.
+        Real <code style="font-size: 12px; background: var(--paper-soft); padding: 1px 4px; border-radius: 4px;">.md</code> underneath, rendered line by line — syntax like headings, bold, code, and checkboxes appears only on the line you're editing and melts into crisp typography the instant you move on. Though a note can grow without limit, the sheet stays calm and unfolds smoothly ahead of your cursor. Press one key for <b>Focus Mode</b> and every dock disappears until only warm paper and your words remain.
       </p>
+      <div class="pn-micro-pills">
+        <span class="pn-micro-pill">Live inline .md</span>
+        <span class="pn-micro-pill">Line-by-line syntax</span>
+        <span class="pn-micro-pill">Grows ahead of cursor</span>
+        <span class="pn-micro-pill">1-key Focus Mode</span>
+      </div>
       <div class="pn-shot-frame">
         <img src="assets/shot-focus.webp" alt="Personal Note Focus Mode showing Morning pages on clean warm paper">
       </div>
@@ -1806,23 +1991,29 @@
         <h2 class="pn-shot-title">Draw Right Across the Page</h2>
       </div>
       <p class="pn-shot-desc">
-        Switch to Pen, Highlighter, Shapes, or Images right over your writing. Circle an idea, sketch a diagram past the margin — the sheet expands seamlessly to hold every stroke, then contracts when you erase.
+        Switch to Pen, Highlighter, Shapes, or Images right over your writing. Circle an idea, sketch a floor plan or architecture diagram past the margin — the sheet expands seamlessly to hold every stroke, then contracts back the moment you erase it.
       </p>
+      <div class="pn-micro-pills">
+        <span class="pn-micro-pill">Pen &amp; Highlighter</span>
+        <span class="pn-micro-pill">Shapes &amp; Images</span>
+        <span class="pn-micro-pill">Stroke Eraser</span>
+        <span class="pn-micro-pill">Vector PDF &amp; .canvas</span>
+      </div>
       <div class="pn-shot-frame">
         <img src="assets/shot-note.webp" alt="Personal Note editor with Write, Draw, Pen, Red, Highlighter, Eraser, Rectangle, Ellipse and Text tools">
       </div>
     </article>
   </section>
 
-  <!-- ACT IV: REAL MIND MAPS — RADIAL, UNLIMITED CREATIVITY -->
+  <!-- ACT V: REAL MIND MAPS — WHERE CREATIVITY UNFOLDS -->
   <section class="pn-mindmap-plate">
     <div class="pn-radial-bg" aria-hidden="true"></div>
     <div class="pn-mindmap-inner">
       <div class="pn-mindmap-head">
-        <div class="pn-chapter" style="justify-content:center;">V · Built Into the Soul</div>
-        <h2 class="pn-h2">Real mind maps. <em>Radial, unlimited</em> creativity.</h2>
+        <div class="pn-chapter" style="justify-content:center;">V · Organic Radial Thinking</div>
+        <h2 class="pn-h2">Real mind maps. Where <em>creativity unfolds</em>.</h2>
         <p class="pn-mindmap-sub">
-          Not boxy flowcharts. Not an afterthought. Personal Note ships with real, organic mind maps — vibrant curving branches radiating from a living centre, unleashing left-brain language and right-brain imagination together like never before in a notebook.
+          Not rigid org-chart boxes. In the organic mind-mapping tradition championed by Tony Buzan and Ayoa, Personal Note draws vibrant, tapered, curving branches balanced naturally left and right from a living centre — automatically packing 500+ nodes with zero overlap as ideas multiply.
         </p>
       </div>
 
@@ -1833,29 +2024,119 @@
       <div class="pn-pillars">
         <div class="pn-pillar">
           <div class="pn-pillar-bar" style="background: var(--terracotta);"></div>
-          <h3>Radial Thinking Power</h3>
-          <p>Start with one word at the centre and let ideas bloom outward in every direction without linear friction.</p>
+          <h3>Organic Tapered Curves</h3>
+          <p>Colour-coded, flowing branches radiate outward in every direction — honouring spatial memory and lateral leaps instead of cramped rows.</p>
         </div>
         <div class="pn-pillar">
           <div class="pn-pillar-bar" style="background: var(--ochre);"></div>
-          <h3>Left &amp; Right Brain</h3>
-          <p>Pair crisp language and structure with colour, organic curves, spatial memory, and pure creative association.</p>
+          <h3>Keyboard Speed &amp; Voice Jam</h3>
+          <p>Tap <code style="font-size: 11px;">Tab</code> for a child, <code style="font-size: 11px;">Enter</code> for a sibling, <code style="font-size: 11px;">Space</code> to fold — or turn on <b>Voice Jam</b> and talk through an idea as branches sprout live.</p>
         </div>
         <div class="pn-pillar">
           <div class="pn-pillar-bar" style="background: var(--teal);"></div>
-          <h3>Brainstorming Unleashed</h3>
-          <p>Turn a fleeting spark into chapters, architectures, or life plans — all living side by side with your daily notes.</p>
+          <h3>From Spark to Draft</h3>
+          <p>Unfold whole books, system architectures, or life plans radially, then export a clean Markdown outline right beside your daily notes.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ACT V: ONE-CLICK OBSIDIAN VAULT IMPORT -->
+  <!-- ACT VI: PARA SECOND BRAIN — DEDICATED SPOTLIGHT -->
+  <section class="pn-para-plate">
+    <div class="pn-chapter">VI · Built Around PARA</div>
+    <h2 class="pn-h2">Organized by <em>action</em>, not endless folders.</h2>
+    <p style="margin: 8px 0 0; font-size: 14.5px; color: var(--ink-soft); max-width: 650px; line-height: 1.58;">
+      Personal Note is built natively around the <b>PARA</b> Second Brain method — catching every fleeting spark in <b>Inbox</b>, then organizing your world by when you'll act on it: <b>Projects</b>, <b>Areas</b>, <b>Resources</b>, and <b>Archive</b>. It isn't just a sidebar — PARA doubles as the calm boundary for daily focus, Obsidian imports, and what AI assistants can read.
+    </p>
+
+    <div class="pn-para-spotlight">
+      <div>
+        <div class="pn-bento-top" style="margin-bottom: 10px;">
+          <span class="pn-feat-ic t-terra" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+          </span>
+          <div>
+            <span class="pn-bento-eyebrow">Second Brain · Interactive Shelf</span>
+            <h3 class="pn-bento-title">Click a shelf to see where life settles</h3>
+          </div>
+        </div>
+        <p class="pn-bento-copy" style="font-size: 13.5px;">
+          No five-deep folder trees. No wondering where a sketch or meeting note belongs. Every note, canvas, and mind map lands in one of five clear homes — and moves between them in a single drag as a project wraps up.
+        </p>
+        <div class="pn-para-peek" id="paraPeek">
+          Projects · "The Lighthouse Keeper — Draft III, Q4 Launch Board"
+        </div>
+      </div>
+
+      <div class="pn-para-widget" role="tablist" aria-label="Explore PARA Second Brain shelves">
+        <button type="button" class="pn-para-row" data-para="inbox">
+          <span class="pn-para-left">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+            Inbox
+          </span>
+          <span class="pn-para-pill">3 sparks</span>
+        </button>
+        <button type="button" class="pn-para-row active" data-para="projects">
+          <span class="pn-para-left">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--ochre)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+            Projects
+          </span>
+          <span class="pn-para-pill">Active</span>
+        </button>
+        <button type="button" class="pn-para-row" data-para="areas">
+          <span class="pn-para-left">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            Areas
+          </span>
+          <span class="pn-para-pill">Ongoing</span>
+        </button>
+        <button type="button" class="pn-para-row" data-para="resources">
+          <span class="pn-para-left">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cobalt)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Resources
+          </span>
+          <span class="pn-para-pill">Library</span>
+        </button>
+        <button type="button" class="pn-para-row" data-para="archive">
+          <span class="pn-para-left">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+            Archive
+          </span>
+          <span class="pn-para-pill">Kept safe</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pn-para-steps">
+      <div class="pn-para-step">
+        <span class="pn-para-step-k" style="color: var(--ochre);">P · Projects</span>
+        <strong>Active outcomes</strong>
+        <span>Short-term efforts with a real finish line.</span>
+      </div>
+      <div class="pn-para-step">
+        <span class="pn-para-step-k" style="color: var(--sage);">A · Areas</span>
+        <strong>Living standards</strong>
+        <span>Ongoing responsibilities like craft, health, or home.</span>
+      </div>
+      <div class="pn-para-step">
+        <span class="pn-para-step-k" style="color: var(--cobalt);">R · Resources</span>
+        <strong>Reference library</strong>
+        <span>Sketches, research, and inspirations for later.</span>
+      </div>
+      <div class="pn-para-step">
+        <span class="pn-para-step-k" style="color: var(--teal);">A · Archive</span>
+        <strong>Quiet memory</strong>
+        <span>Completed work tucked away, still instantly searchable.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT VII: ONE-CLICK OBSIDIAN VAULT IMPORT & OPEN FORMATS -->
   <section class="pn-obsidian-plate">
-    <div class="pn-chapter">VI · Bring Your Whole History</div>
+    <div class="pn-chapter">VII · Bring Your Whole History</div>
     <h2 class="pn-h2">Your Obsidian vault, imported in <em>one click</em>.</h2>
-    <p style="margin: 8px 0 0; font-size: 14px; color: var(--ink-soft); max-width: 600px;">
-      Already have years of notes in an Obsidian vault or backup? Point Personal Note at your folder or zip — notebooks, Markdown pages, <code style="font-size: 12.5px; background: var(--paper-soft); padding: 1px 5px; border-radius: 4px;">.canvas</code> boards, and attachments come right in. And you can export back to clean Markdown or full backups anytime. Zero lock-in.
+    <p style="margin: 8px 0 0; font-size: 14px; color: var(--ink-soft); max-width: 630px;">
+      Already have years of notes in an Obsidian vault or backup? Point Personal Note at your folder or zip — notebooks, Markdown pages, <code style="font-size: 12.5px; background: var(--paper-soft); padding: 1px 5px; border-radius: 4px;">.canvas</code> (JSON Canvas 1.0) boards, and attachments come right in. Export back to clean Markdown, JSON Canvas, vector PDF, or full local backups anytime. Zero lock-in.
     </p>
 
     <div class="pn-bridge-flow">
@@ -1869,161 +2150,109 @@
       </div>
       <div class="pn-bridge-node">
         <strong>Personal Note</strong>
-        <span>Notebooks · Breathing Pages · Mind Maps</span>
+        <span>PARA Notebooks · Breathing Pages · Mind Maps</span>
       </div>
     </div>
   </section>
 
-  <!-- ACT VI: EVERYWHERE YOU THINK — MAC, LINUX, WEB -->
+  <!-- ACT VIII: UNDER THE HOOD — ENGINEERED IN MOJO & NATIVE PLATFORMS -->
   <section class="pn-plate">
-    <div class="pn-chapter">VII · Crafted For Your Machine</div>
-    <h2 class="pn-h2">Native on Mac. Native on Linux. Ready on the Web.</h2>
-    <p style="margin: 8px 0 0; font-size: 14px; color: var(--ink-soft); max-width: 610px;">
-      Real native desktop craftsmanship where speed and silence matter, paired with a web app when you want your notebook from any browser.
+    <div class="pn-chapter">VIII · Under the Hood · Engineered in Mojo</div>
+    <h2 class="pn-h2">Native speed you feel on the <em>very first keystroke</em>.</h2>
+    <p style="margin: 8px 0 0; font-size: 14px; color: var(--ink-soft); max-width: 650px; line-height: 1.58;">
+      Built from scratch in <b>Mojo</b> on our custom GPU UI engine (<a href="https://abhisheksreesaila.github.io/omxcode/" target="_blank" rel="noopener" style="color: var(--ink); text-underline-offset: 2px;">omxcode</a>) — zero Electron, zero Chromium, zero bundled Node.js. Every frame and glyph is tuned so writing feels instantaneous and text stays razor-sharp on retina and standard displays alike.
     </p>
+
+    <div class="pn-perf-grid">
+      <div class="pn-perf-card">
+        <div class="pn-perf-bar" style="background: var(--terracotta);"></div>
+        <div class="pn-perf-val">~10 MB</div>
+        <div class="pn-perf-label">Complete Native App</div>
+        <p class="pn-perf-sub">9.4 MB on Linux, 11 MB signed &amp; notarized on Mac — not a 250 MB browser wrapper.</p>
+      </div>
+      <div class="pn-perf-card">
+        <div class="pn-perf-bar" style="background: var(--ochre);"></div>
+        <div class="pn-perf-val">&lt; 1 ms</div>
+        <div class="pn-perf-label">GPU Frame Time</div>
+        <p class="pn-perf-sub">0.06 ms document, 0.18 ms mind map, and 0.33 ms canvas CPU frame on native hardware.</p>
+      </div>
+      <div class="pn-perf-card">
+        <div class="pn-perf-bar" style="background: var(--cobalt);"></div>
+        <div class="pn-perf-val">1.2 ms</div>
+        <div class="pn-perf-label">p95 Typing Latency</div>
+        <p class="pn-perf-sub">Measured key-to-frame on Apple Silicon (M4) — zero jank while typing, zooming, or inking.</p>
+      </div>
+      <div class="pn-perf-card">
+        <div class="pn-perf-bar" style="background: var(--teal);"></div>
+        <div class="pn-perf-val">0.25 px</div>
+        <div class="pn-perf-label">Chrome-Grade Type</div>
+        <p class="pn-perf-sub">Skia 8-table mask pre-blend text contrast + quarter-pixel glyph positioning on Mac.</p>
+      </div>
+    </div>
 
     <div class="pn-platforms">
       <div class="pn-plat-card">
         <div class="pn-plat-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8"/><path d="M12 17v3"/></svg>
         </div>
-        <span class="pn-plat-tag">Native macOS</span>
-        <h3>Built for Mac</h3>
-        <p>True native speed, instant launch, offline-first, with Spotlight, Siri &amp; Shortcuts woven right in.</p>
+        <span class="pn-plat-tag">Native macOS · Apple Silicon</span>
+        <h3>First-Class Mac Citizen</h3>
+        <p>Signed &amp; notarized Metal app with Core Spotlight, Vision OCR, Siri, 16 Apple Shortcuts, Handoff, and on-device Translation.</p>
       </div>
 
       <div class="pn-plat-card">
         <div class="pn-plat-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9l3 3-3 3"/><path d="M13 15h4"/></svg>
         </div>
-        <span class="pn-plat-tag">Native Linux</span>
+        <span class="pn-plat-tag">Native Linux · x86_64</span>
         <h3>Built for Linux</h3>
-        <p>First-class native desktop app with zero browser bloat. Your notes live locally in files you own.</p>
+        <p>Pure GPU-accelerated native binary with zero browser bloat, local NVIDIA Parakeet dictation, and single-file SQLite storage.</p>
       </div>
 
       <div class="pn-plat-card">
         <div class="pn-plat-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
         </div>
-        <span class="pn-plat-tag">Web App</span>
-        <h3>Open Anywhere</h3>
-        <p>The same breathing paper and mind maps in your browser, with seamless backup portability across devices.</p>
+        <span class="pn-plat-tag">Open Source · Local Web</span>
+        <h3>Self-Hostable Web App</h3>
+        <p>Run the local web server with EmbeddingGemma 2 semantic search, streaming voice, and full SQLite schema portability.</p>
       </div>
     </div>
   </section>
 
-  <!-- ACT VIII: LIVING STUDIO BENTO — THE RHYTHM OF A REAL DAY -->
+  <!-- ACT IX: LOCAL AI, VOICE & SOVEREIGNTY STUDIO -->
   <section class="pn-plate">
     <div class="pn-studio-head">
-      <div class="pn-chapter">VIII · The Rhythm of a Real Day</div>
-      <h2 class="pn-h2">Every instrument you need, alive in <em>one quiet studio</em>.</h2>
+      <div class="pn-chapter">IX · Local AI, Voice &amp; Privacy</div>
+      <h2 class="pn-h2">Modern intelligence, kept <em>quietly on your machine</em>.</h2>
       <p style="margin: 8px 0 0; font-size: 14px; color: var(--ink-soft); line-height: 1.58;">
-        Not a noisy checklist of buttons. Living tools built around how a creative mind actually moves from a whisper of an idea to finished work.
+        On-device voice, local semantic embeddings, image OCR, and an open MCP server for your AI tools — designed so your private notebook stays yours.
       </p>
     </div>
 
     <div class="pn-bento">
-      <!-- WIDE HERO TILE: PARA SECOND BRAIN -->
-      <article class="pn-bento-card pn-bento-wide">
-        <div>
-          <div class="pn-bento-top" style="margin-bottom: 10px;">
-            <span class="pn-feat-ic t-terra" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
-            </span>
-            <div>
-              <span class="pn-bento-eyebrow">Second Brain · Built In</span>
-              <h3 class="pn-bento-title">PARA Notebooks that keep your mind clear</h3>
-            </div>
-          </div>
-          <p class="pn-bento-copy">
-            Inspired by the famed Second Brain method. Catch raw thoughts in <b>Inbox</b>, then let your life settle naturally into <b>Projects</b>, <b>Areas</b>, <b>Resources</b>, and <b>Archive</b> — never hunting through nested folder mazes again.
-          </p>
-          <div class="pn-para-peek" id="paraPeek">
-            Projects · "The Lighthouse Keeper — Draft III, Q4 Launch Board"
-          </div>
-        </div>
-
-        <div class="pn-para-widget" role="tablist" aria-label="Explore PARA Second Brain shelves">
-          <button type="button" class="pn-para-row" data-para="inbox">
-            <span class="pn-para-left">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
-              Inbox
-            </span>
-            <span class="pn-para-pill">3 sparks</span>
-          </button>
-          <button type="button" class="pn-para-row active" data-para="projects">
-            <span class="pn-para-left">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--ochre)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
-              Projects
-            </span>
-            <span class="pn-para-pill">Active</span>
-          </button>
-          <button type="button" class="pn-para-row" data-para="areas">
-            <span class="pn-para-left">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-              Areas
-            </span>
-            <span class="pn-para-pill">Ongoing</span>
-          </button>
-          <button type="button" class="pn-para-row" data-para="resources">
-            <span class="pn-para-left">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cobalt)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-              Resources
-            </span>
-            <span class="pn-para-pill">Library</span>
-          </button>
-          <button type="button" class="pn-para-row" data-para="archive">
-            <span class="pn-para-left">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
-              Archive
-            </span>
-            <span class="pn-para-pill">Kept safe</span>
-          </button>
-        </div>
-      </article>
-
-      <!-- VOICE DICTATION -->
-      <article class="pn-bento-card pn-bento-half">
-        <div class="pn-bento-top">
-          <span class="pn-feat-ic t-sage" aria-hidden="true">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
-          </span>
-          <div>
-            <span class="pn-bento-eyebrow">Voice Dictation</span>
-            <h3 class="pn-bento-title">Speak before the thought fades</h3>
-          </div>
-        </div>
-        <p class="pn-bento-copy">
-          Pacing the room or staring out the window? Hold to talk and watch your spoken voice settle onto paper as clean prose.
-        </p>
-        <div class="pn-voice-stage">
-          <div class="pn-voice-bar">
-            <span class="pn-voice-pill">● Listening</span>
-            <span class="pn-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          </div>
-          <div class="pn-voice-quote">
-            “What if the keeper left the beacon burning so Mara would find her way back…”<span class="pn-caret" aria-hidden="true"></span>
-          </div>
-        </div>
-      </article>
-
-      <!-- INSTANT SEARCH BY WORD & MEANING -->
+      <!-- INSTANT SEARCH BY WORD, MEANING & IMAGE TEXT -->
       <article class="pn-bento-card pn-bento-half">
         <div class="pn-bento-top">
           <span class="pn-feat-ic t-ochre" aria-hidden="true">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
           </span>
           <div>
-            <span class="pn-bento-eyebrow">Word &amp; Meaning Search</span>
-            <h3 class="pn-bento-title">Find a spark by feeling, not filename</h3>
+            <span class="pn-bento-eyebrow">EmbeddingGemma 2 · FTS5 · Vision OCR</span>
+            <h3 class="pn-bento-title">Find a spark by word, meaning, or photo</h3>
           </div>
         </div>
         <p class="pn-bento-copy">
-          Jump across every notebook instantly — whether you remember the exact word or only the idea behind it.
+          Instant SQLite <b>FTS5</b> across every note, local <b>EmbeddingGemma 2</b> vector search for ideas by meaning (shared SQLite schema), plus macOS <b>Core Spotlight</b> and <b>Apple Vision OCR</b> that indexes text inside dropped screenshots in ~160 ms.
         </p>
+        <div class="pn-tech-chips">
+          <span class="pn-tech-chip">EmbeddingGemma 2</span>
+          <span class="pn-tech-chip">SQLite FTS5</span>
+          <span class="pn-tech-chip">Vision OCR ~160 ms</span>
+        </div>
         <div class="pn-search-stage">
           <div class="pn-search-bar">
-            <span>Search by word or meaning…</span>
+            <span>Search by word, meaning, or picture text…</span>
             <span class="pn-kbd">⌘ K</span>
           </div>
           <div class="pn-search-thumb">
@@ -2032,19 +2261,49 @@
         </div>
       </article>
 
-      <!-- AI ASSISTANTS (MCP) WITH UNDO -->
+      <!-- ON-DEVICE VOICE & VOICE JAM -->
+      <article class="pn-bento-card pn-bento-half">
+        <div class="pn-bento-top">
+          <span class="pn-feat-ic t-sage" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+          </span>
+          <div>
+            <span class="pn-bento-eyebrow">On-Device Voice · Voice Jam</span>
+            <h3 class="pn-bento-title">Speak before the thought fades</h3>
+          </div>
+        </div>
+        <p class="pn-bento-copy">
+          Runs 100% locally — <b>Apple SpeechAnalyzer</b> on Mac (0 MB download) and <b>NVIDIA Parakeet 0.6B</b> on Linux. Audio never leaves your machine and only the words are kept. Flip on <b>Voice Jam</b> to talk an idea straight into a live mind map.
+        </p>
+        <div class="pn-tech-chips">
+          <span class="pn-tech-chip">Apple SpeechAnalyzer (Mac)</span>
+          <span class="pn-tech-chip">NVIDIA Parakeet 0.6B (Linux)</span>
+          <span class="pn-tech-chip">Voice Jam</span>
+        </div>
+        <div class="pn-voice-stage">
+          <div class="pn-voice-bar">
+            <span class="pn-voice-pill">● On-device listening</span>
+            <span class="pn-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="pn-voice-quote">
+            “What if the keeper left the beacon burning so Mara would find her way back…”<span class="pn-caret" aria-hidden="true"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- AI ASSISTANTS (MCP + BYO AI + APPLE INTELLIGENCE) -->
       <article class="pn-bento-card pn-bento-half">
         <div class="pn-bento-top">
           <span class="pn-feat-ic t-cobalt" aria-hidden="true">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
           </span>
           <div>
-            <span class="pn-bento-eyebrow">AI Assistants · MCP</span>
+            <span class="pn-bento-eyebrow">Built-in MCP · Bring Your Own AI</span>
             <h3 class="pn-bento-title">Help, only when you invite it</h3>
           </div>
         </div>
         <p class="pn-bento-copy">
-          Let Claude or any MCP assistant read or draft with you — every edit arrives marked in blue, and one click takes it right back.
+          Connect Claude Code or Claude Desktop via <code style="font-size: 11.5px; background: var(--paper-elev); padding: 1px 4px; border-radius: 4px;">pnote --mcp</code> (13 tools), or choose on-device <b>Apple Intelligence</b>, OpenAI/Azure, or local models. Every edit arrives marked in blue with <b>1-click Undo</b>.
         </p>
         <div class="pn-ai-stage">
           <div class="pn-ai-paper-line">
@@ -2064,12 +2323,12 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1"/></svg>
           </span>
           <div>
-            <span class="pn-bento-eyebrow">Locked &amp; Local-First</span>
+            <span class="pn-bento-eyebrow">Sealed &amp; Local-First</span>
             <h3 class="pn-bento-title">Some pages are only for you</h3>
           </div>
         </div>
         <p class="pn-bento-copy">
-          No account to create. One local file you own. Seal personal notes behind a lock — closed even to AI assistants.
+          No account to create. One local SQLite file you own. Seal personal notes behind a lock — physically off-limits to MCP agents, AI models, Spotlight, and image OCR.
         </p>
         <div class="pn-lock-stage">
           <div class="pn-secret-line" id="secretLine">
@@ -2084,7 +2343,7 @@
 
       <!-- SCULPTURAL EVERYDAY CRAFT RIBBON -->
       <div class="pn-craft-ribbon">
-        <p class="pn-ribbon-kicker">And the tactile craft woven into every sheet</p>
+        <p class="pn-ribbon-kicker">And the quiet craft woven into every release</p>
         <div class="pn-ribbon-grid">
           <div class="pn-ribbon-item">
             <span class="pn-ribbon-ic t-terra" aria-hidden="true">
@@ -2092,43 +2351,43 @@
             </span>
             <div>
               <b>Breathing Pages</b>
-              <span>Unfolds in 2D as you reach, contracts when you prune.</span>
-            </div>
-          </div>
-          <div class="pn-ribbon-item">
-            <span class="pn-ribbon-ic t-ochre" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="19" cy="6" r="1.9"/><circle cx="5" cy="7" r="1.9"/><circle cx="18.5" cy="18" r="1.9"/><circle cx="5.5" cy="17.5" r="1.9"/><path d="M14.1 10.3 17.5 7.3"/><path d="M9.8 10.5 6.6 8.2"/><path d="M14.1 13.7 17 16.5"/><path d="M9.9 13.7 7 16.2"/></svg>
-            </span>
-            <div>
-              <b>Radial Mind Maps</b>
-              <span>Curving, colourful branches right inside the notebook.</span>
-            </div>
-          </div>
-          <div class="pn-ribbon-item">
-            <span class="pn-ribbon-ic t-sage" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2"/><path d="M17 4h2a1 1 0 0 1 1 1v2"/><path d="M20 17v2a1 1 0 0 1-1 1h-2"/><path d="M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
-            </span>
-            <div>
-              <b>Markdown &amp; Focus</b>
-              <span>Effortless writing; one key clears the whole screen.</span>
+              <span>Unfolds in 2D as you reach, folds back when you prune.</span>
             </div>
           </div>
           <div class="pn-ribbon-item">
             <span class="pn-ribbon-ic t-cobalt" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9l3 3-3 3"/><path d="M13 15h4"/></svg>
             </span>
             <div>
-              <b>Pen, Highlighter &amp; Shapes</b>
-              <span>Sketch and annotate directly over your words.</span>
+              <b>pnote CLI &amp; 16 Shortcuts</b>
+              <span>Script your notes, invoke via Siri, Handoff &amp; Translation.</span>
+            </div>
+          </div>
+          <div class="pn-ribbon-item">
+            <span class="pn-ribbon-ic t-sage" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </span>
+            <div>
+              <b>Text in Pictures (OCR)</b>
+              <span>Drop a photo or whiteboard — searchable locally in ~160 ms.</span>
+            </div>
+          </div>
+          <div class="pn-ribbon-item">
+            <span class="pn-ribbon-ic t-teal" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </span>
+            <div>
+              <b>Open Formats</b>
+              <span>Markdown, JSON Canvas 1.0, Obsidian import &amp; vector PDF.</span>
             </div>
           </div>
           <div class="pn-ribbon-item">
             <span class="pn-ribbon-ic t-terra" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
             </span>
             <div>
-              <b>Siri, Shortcuts &amp; Spotlight</b>
-              <span>Capture a thought from anywhere on your Mac.</span>
+              <b>One Local SQLite File</b>
+              <span>Zero cloud lock-in, zero accounts, zero telemetry.</span>
             </div>
           </div>
           <div class="pn-ribbon-item">
@@ -2145,19 +2404,20 @@
     </div>
   </section>
 
-  <!-- ACT IX: THE CLOSING INVITATION -->
+  <!-- CLOSING INVITATION -->
   <section class="pn-desk pn-closing" id="begin">
+    <img class="pn-closing-icon" src="assets/app-icon.png" alt="Personal Note app icon" width="48" height="48">
     <h2 class="pn-closing-title">Sit down. Take a <em>breath</em>. Begin.</h2>
     <p class="pn-closing-sub">
-      For the writer, the sketcher, the radial dreamer — for both sides of your mind. No account to create, local on your machine, with pages that finally breathe with you.
+      For the writer, the sketcher, the radial dreamer — for both sides of your mind. Built in Mojo, local on your machine, with pages that finally breathe with you.
     </p>
     <div class="pn-hero-foot" style="margin-top: 0;">
       <a class="pn-btn-primary" href="https://github.com/abhisheksreesaila/personalnote/releases/download/v0.6.1/pnote-mac-arm64.zip" download>Download for Mac</a>
       <a class="pn-btn-secondary" href="https://github.com/abhisheksreesaila/personalnote/releases/download/v0.6.1/pnote-linux-x86_64.tar.gz" download>Download for Linux</a>
-      <a class="pn-btn-secondary" href="https://github.com/abhisheksreesaila/personalnote#readme" target="_blank" rel="noopener">Run Web App</a>
+      <a class="pn-btn-secondary" href="https://github.com/abhisheksreesaila/personalnote#readme" target="_blank" rel="noopener">Run Locally on Web</a>
     </div>
     <p style="margin: 14px 0 0; font-size: 12px; color: var(--ink-muted);">
-      v0.6.1 · Signed &amp; notarized for Apple Silicon · Linux x86_64 · <a href="https://github.com/abhisheksreesaila/personalnote/releases" target="_blank" rel="noopener" style="color: var(--ink-soft); text-underline-offset: 2px;">All releases</a> · <a href="https://github.com/abhisheksreesaila/personalnote" target="_blank" rel="noopener" style="color: var(--ink-soft); text-underline-offset: 2px;">GitHub</a>
+      v0.6.1 · ~10 MB native Mojo binary · Signed &amp; notarized for Apple Silicon · Linux x86_64 · <a href="https://github.com/abhisheksreesaila/personalnote/releases" target="_blank" rel="noopener" style="color: var(--ink-soft); text-underline-offset: 2px;">All releases</a> · <a href="https://github.com/abhisheksreesaila/personalnote" target="_blank" rel="noopener" style="color: var(--ink-soft); text-underline-offset: 2px;">GitHub</a>
     </p>
     <footer class="pn-footer">
       <span>Personal Note · Crafted by <a href="https://omxlabs.tech" target="_blank" rel="noopener" style="color: inherit; text-underline-offset: 2px;">omxlabs</a></span>
