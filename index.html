@@ -1633,9 +1633,9 @@
     <!-- Real-App Breathing Page Recording -->
     <div class="pn-stage-bar" role="tablist" aria-label="Jump to a beat in the real app recording">
       <button type="button" class="pn-stage-btn active" data-stage="start" data-seek="0"><span class="pn-stage-dot"></span>1 · Start at 1×1</button>
-      <button type="button" class="pn-stage-btn" data-stage="draw" data-seek="1.05"><span class="pn-stage-dot"></span>2 · Draw past edge</button>
-      <button type="button" class="pn-stage-btn" data-stage="expand" data-seek="3.15"><span class="pn-stage-dot"></span>3 · Page 2 unfolds (2×1)</button>
-      <button type="button" class="pn-stage-btn" data-stage="fold" data-seek="5.85"><span class="pn-stage-dot"></span>4 · Undo · Folds back</button>
+      <button type="button" class="pn-stage-btn" data-stage="draw" data-seek="0.80"><span class="pn-stage-dot"></span>2 · Sketch past edge</button>
+      <button type="button" class="pn-stage-btn" data-stage="expand" data-seek="2.40"><span class="pn-stage-dot"></span>3 · Page 2 unfolds (2×1)</button>
+      <button type="button" class="pn-stage-btn" data-stage="fold" data-seek="6.25"><span class="pn-stage-dot"></span>4 · Erase · Folds back</button>
     </div>
 
     <div class="pn-sheet-wrap">
@@ -1658,11 +1658,11 @@
           muted
           playsinline
           preload="auto"
-          poster="assets/hero-breath-poster.webp?v=2"
-          aria-label="Real screen recording of Personal Note expanding from 1 by 1 to 2 by 1 when drawing past the page edge, then folding back to 1 by 1 on Undo"
+          poster="assets/hero-breath-poster.webp?v=3"
+          aria-label="Real screen recording of Personal Note starting centered on a 1 by 1 Garden Studio floor plan, unfolding Page 2 to 2 by 1 while sketching an east patio deck past the edge, then erasing the deck with the stroke eraser so Page 2 folds back to 1 by 1"
         >
-          <source src="assets/hero-breath.webm?v=2" type="video/webm">
-          <source src="assets/hero-breath.mp4?v=2" type="video/mp4">
+          <source src="assets/hero-breath.webm?v=3" type="video/webm">
+          <source src="assets/hero-breath.mp4?v=3" type="video/mp4">
         </video>
         <div class="pn-video-overlay">
           <button type="button" class="pn-video-pill" id="heroOverlayBtn">↻ Watch again</button>
@@ -1673,7 +1673,7 @@
       </div>
 
       <div class="pn-sheet-caption" id="sheetCaption">
-        Starts on one quiet 1×1 sheet — warm paper, zero clutter.
+        Starts centered on one quiet 1×1 sheet — your floor plan, zero clutter.
       </div>
     </div>
 
@@ -2181,8 +2181,8 @@
   var stageBtns = Array.prototype.slice.call(document.querySelectorAll('.pn-stage-btn'));
   var themeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-set-theme]'));
 
-  var EXPAND_AT = 3.000;
-  var FOLD_AT = 6.367;
+  var EXPAND_AT = 2.200;
+  var FOLD_AT = 9.967;
   var badgeTimer = null;
   var rafId = null;
   var lastGrid = '1 × 1';
@@ -2201,7 +2201,7 @@
   function syncVideoUI() {
     if (!video) return;
     var t = video.currentTime || 0;
-    var dur = (video.duration && isFinite(video.duration)) ? video.duration : 8.73;
+    var dur = (video.duration && isFinite(video.duration)) ? video.duration : 11.73;
 
     if (progressBar) {
       progressBar.style.width = Math.min(100, Math.max(0, (t / dur) * 100)).toFixed(2) + '%';
@@ -2220,19 +2220,19 @@
     if (videoStage) videoStage.classList.toggle('is-expanded', expanded);
 
     var stageKey = 'start';
-    var capText = 'Starts on one quiet 1×1 sheet — warm paper, zero clutter.';
+    var capText = 'Starts centered on one quiet 1×1 sheet — your floor plan, zero clutter.';
     if (t >= FOLD_AT) {
       stageKey = 'fold';
-      capText = 'The extra page folds right back away — returning calmly to a single 1×1 sheet.';
-    } else if (t >= 5.3) {
+      capText = 'Once the addition is erased, Page 2 folds right back to a centered 1×1 sheet.';
+    } else if (t >= 6.20) {
       stageKey = 'fold';
-      capText = 'Changed your mind? Click Undo to clear the overflow…';
+      capText = 'Changed your mind? Pick up the eraser and wipe away the east patio deck…';
     } else if (t >= EXPAND_AT) {
       stageKey = 'expand';
-      capText = 'Page 2 unfolds right underneath your drawing (2×1) with a crisp fold seam.';
-    } else if (t >= 0.85) {
+      capText = 'Page 2 unfolds underneath your sketch (2×1) so you can add the patio table, chairs, and steps.';
+    } else if (t >= 0.75) {
       stageKey = 'draw';
-      capText = 'Sketch right across the page boundary onto the desk — no setup, no mode switch.';
+      capText = 'Sketch a proposed east deck right across the page boundary — no setup, no mode switch.';
     }
 
     if (caption && caption.textContent !== capText) {
